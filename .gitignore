@@ -1,0 +1,3 @@
+# Local WordPress install and tools (rebuilt with before/setup.sh)
+.local/
+node_modules/

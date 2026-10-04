@@ -1,0 +1,13 @@
+# Plugins on the "before" site, the way they piled up over time.
+# "slug@version" keeps a plugin on an older release (updates pending).
+woocommerce
+elementor@4.3.6
+ocean-extra
+essential-addons-for-elementor-lite@6.8.7
+contact-form-7@6.2.4
+yith-woocommerce-wishlist
+yith-woocommerce-quick-view
+woocommerce-products-filter
+click-to-chat-for-whatsapp@4.44
+cookie-notice
+font-awesome
