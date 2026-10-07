@@ -1,0 +1,18 @@
+{
+  "name": "fakhar-audit",
+  "private": true,
+  "type": "module",
+  "description": "Scripts that measure the Fakhar shop before and after the fixes.",
+  "scripts": {
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "axe": "node scripts/axe.mjs",
+    "weight": "node scripts/weight.mjs",
+    "shots": "node scripts/screenshots.mjs",
+    "links": "node scripts/links.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.6.0",
+    "playwright": "1.65"
+  }
+}
