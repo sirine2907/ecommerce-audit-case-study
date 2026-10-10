@@ -483,11 +483,27 @@ set_theme_mod( 'ocean_primary_color', '#e9b8a0' );
 set_theme_mod( 'ocean_hover_primary_color', '#f3cdb9' );
 set_theme_mod( 'ocean_main_border_color', '#f3e6df' );
 set_theme_mod( 'ocean_links_color', '#e9b8a0' );
-set_theme_mod( 'ocean_body_typography', array( 'font-family' => 'Poppins', 'font-size' => '14', 'color' => '#a3a3a3' ) );
-set_theme_mod( 'ocean_headings_typography', array( 'font-family' => 'Playfair Display', 'font-weight' => '700' ) );
+set_theme_mod(
+	'body_typography',
+	array(
+		'font-family' => 'Poppins',
+		'font-size'   => '14',
+		'font-weight' => '300',
+		'font-subset' => 'latin',
+		'color'      => '#a3a3a3',
+	)
+);
+set_theme_mod(
+	'headings_typography',
+	array(
+		'font-family' => 'Playfair Display',
+		'font-weight' => '700',
+		'font-subset' => 'latin',
+	)
+);
 set_theme_mod( 'ocean_top_bar', true );
 set_theme_mod( 'ocean_top_bar_content', 'Livraison gratuite dès 300 DT ! | <a href="tel:+21672000000">72 000 000</a>' );
-set_theme_mod( 'ocean_footer_bottom_copyright', '© Fakhar 2024 | <a href="' . home_url( '/?page_id=' . $delivery_id ) . '">Livraison et retours</a> | <a href="' . get_permalink( $terms_id ) . '">CGV</a>' );
+set_theme_mod( 'ocean_footer_copyright_text','© Fakhar 2024 | <a href="' . home_url( '/?page_id=' . $delivery_id ) . '">Livraison et retours</a> | <a href="' . get_permalink( $terms_id ) . '">CGV</a>' );
 
 wp_update_custom_css_post(
 	'/* Enlever le contour bleu quand on clique */

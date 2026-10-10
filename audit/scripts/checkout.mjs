@@ -36,6 +36,7 @@ const answers = {
 	address_1: '5 rue de la Kasbah',
 	address_2: 'Appartement 3',
 	city: 'Tunis',
+	state: 'Tunis',
 	postcode: '1000',
 	phone: '22123456',
 	birthday: '01/01/1990',
@@ -47,10 +48,10 @@ await page.goto( SITE + pages.product, { waitUntil: 'load' } );
 await step( 'product' );
 await page.locator( 'button.single_add_to_cart_button' ).click();
 await page.waitForLoadState( 'load' );
-await page.locator( 'a.wc-forward' ).first().click();
+await page.locator( 'a.wc-forward:visible' ).first().click();
 await page.waitForLoadState( 'load' );
 await step( 'cart' );
-await page.locator( 'a.checkout-button, .wc-block-cart__submit-button' ).first().click();
+await page.locator( 'a.checkout-button:visible, .wc-block-cart__submit-button:visible' ).first().click();
 await page.waitForLoadState( 'load' );
 await page.waitForTimeout( 2000 );
 await step( 'checkout' );
@@ -58,7 +59,9 @@ await step( 'checkout' );
 // Count the fields the customer can see on the checkout page.
 const fields = await page.evaluate( () => {
 	const visible = ( el ) => el.offsetParent !== null && el.type !== 'hidden' && el.type !== 'submit';
-	const all = [ ...document.querySelectorAll( 'form input, form select, form textarea' ) ].filter( visible );
+	// Only the checkout form: the classic "form.checkout" or the checkout block.
+	const form = document.querySelector( 'form.checkout, .wp-block-woocommerce-checkout' );
+	const all = [ ...form.querySelectorAll( 'input, select, textarea' ) ].filter( visible );
 	const named = all.filter( ( el ) => ! /payment_method|shipping_method|coupon|terms|createaccount|ship-to-different|ship_to_different|wc-block-components-checkbox/.test( el.name + el.id + el.className ) );
 	return {
 		shown: named.length,

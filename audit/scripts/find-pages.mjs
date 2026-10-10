@@ -25,10 +25,10 @@ const shopUrl = await page.evaluate( () => {
 // Add the product to the cart, then follow the links to the cart and the checkout.
 await page.locator( 'button.single_add_to_cart_button' ).click();
 await page.waitForLoadState( 'domcontentloaded' );
-await page.locator( 'a.wc-forward' ).first().click();
+await page.locator( 'a.wc-forward:visible' ).first().click();
 await page.waitForLoadState( 'domcontentloaded' );
 const cartUrl = page.url();
-await page.locator( 'a.checkout-button, .wc-block-cart__submit-button' ).first().click();
+await page.locator( 'a.checkout-button:visible, .wc-block-cart__submit-button:visible' ).first().click();
 await page.waitForLoadState( 'domcontentloaded' );
 const checkoutUrl = page.url();
 
