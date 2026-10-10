@@ -1,0 +1,372 @@
+{
+  "mobile": {
+    "home": {
+      "violations": 2,
+      "nodes": 70,
+      "byImpact": {
+        "serious": 70
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 56,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 14,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"53\"]",
+            ".yith-wcqv-button.button[data-product_id=\"52\"]",
+            ".yith-wcqv-button.button[data-product_id=\"51\"]"
+          ]
+        }
+      ]
+    },
+    "shop": {
+      "violations": 2,
+      "nodes": 71,
+      "byImpact": {
+        "serious": 71
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 58,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 13,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"36\"]",
+            ".yith-wcqv-button.button[data-product_id=\"39\"]",
+            ".yith-wcqv-button.button[data-product_id=\"48\"]"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "violations": 2,
+      "nodes": 38,
+      "byImpact": {
+        "serious": 38
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 32,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 6,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"48\"]",
+            ".yith-wcqv-button.button[data-product_id=\"49\"]",
+            ".yith-wcqv-button.button[data-product_id=\"50\"]"
+          ]
+        }
+      ]
+    },
+    "product": {
+      "violations": 2,
+      "nodes": 31,
+      "byImpact": {
+        "serious": 31
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 28,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 3,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"50\"]",
+            ".yith-wcqv-button.button[data-product_id=\"52\"]",
+            ".yith-wcqv-button.button[data-product_id=\"51\"]"
+          ]
+        }
+      ]
+    },
+    "cart": {
+      "violations": 1,
+      "nodes": 18,
+      "byImpact": {
+        "serious": 18
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 18,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "checkout": {
+      "violations": 3,
+      "nodes": 34,
+      "byImpact": {
+        "serious": 33,
+        "critical": 1
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 32,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "count": 1,
+          "examples": [
+            ".showcoupon"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "count": 1,
+          "examples": [
+            "#billing_company"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "home": {
+      "violations": 2,
+      "nodes": 70,
+      "byImpact": {
+        "serious": 70
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 56,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 14,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"53\"]",
+            ".yith-wcqv-button.button[data-product_id=\"52\"]",
+            ".yith-wcqv-button.button[data-product_id=\"51\"]"
+          ]
+        }
+      ]
+    },
+    "shop": {
+      "violations": 2,
+      "nodes": 71,
+      "byImpact": {
+        "serious": 71
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 58,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 13,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"36\"]",
+            ".yith-wcqv-button.button[data-product_id=\"39\"]",
+            ".yith-wcqv-button.button[data-product_id=\"48\"]"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "violations": 2,
+      "nodes": 38,
+      "byImpact": {
+        "serious": 38
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 32,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 6,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"48\"]",
+            ".yith-wcqv-button.button[data-product_id=\"49\"]",
+            ".yith-wcqv-button.button[data-product_id=\"50\"]"
+          ]
+        }
+      ]
+    },
+    "product": {
+      "violations": 2,
+      "nodes": 31,
+      "byImpact": {
+        "serious": 31
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 28,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 3,
+          "examples": [
+            ".yith-wcqv-button.button[data-product_id=\"50\"]",
+            ".yith-wcqv-button.button[data-product_id=\"52\"]",
+            ".yith-wcqv-button.button[data-product_id=\"48\"]"
+          ]
+        }
+      ]
+    },
+    "cart": {
+      "violations": 1,
+      "nodes": 6,
+      "byImpact": {
+        "serious": 6
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 6,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "checkout": {
+      "violations": 3,
+      "nodes": 8,
+      "byImpact": {
+        "serious": 7,
+        "critical": 1
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 6,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "count": 1,
+          "examples": [
+            ".showcoupon"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "count": 1,
+          "examples": [
+            "#billing_company"
+          ]
+        }
+      ]
+    }
+  }
+}

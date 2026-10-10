@@ -1,3 +1,6 @@
 # Local WordPress install and tools (rebuilt with before/setup.sh)
 .local/
 node_modules/
+
+# Full Lighthouse HTML reports (about 1 MB each), rebuilt by audit/scripts/lighthouse.mjs
+audit/results/*/lighthouse/

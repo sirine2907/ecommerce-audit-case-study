@@ -1,0 +1,13 @@
+{
+  "test": "Pressed Tab six times on the home page (1440 px) and read the style of the focused element.",
+  "focusVisible": false,
+  "steps": [
+    { "element": "Aller au contenu (skip link)", "outline": "none", "boxShadow": "none" },
+    { "element": "72 000 000 (top bar phone link)", "outline": "none", "boxShadow": "none" },
+    { "element": "Fakhar (logo)", "outline": "none", "boxShadow": "none" },
+    { "element": "Accueil (menu)", "outline": "none", "boxShadow": "none" },
+    { "element": "Boutique (menu)", "outline": "none", "boxShadow": "none" },
+    { "element": "Promotions (menu)", "outline": "none", "boxShadow": "none" }
+  ],
+  "cause": "Custom CSS in the Customizer: *:focus { outline: none !important; }"
+}
