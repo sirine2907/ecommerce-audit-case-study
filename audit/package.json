@@ -6,9 +6,9 @@
   "scripts": {
     "lighthouse": "node scripts/lighthouse.mjs",
     "axe": "node scripts/axe.mjs",
-    "weight": "node scripts/weight.mjs",
     "shots": "node scripts/screenshots.mjs",
-    "links": "node scripts/links.mjs"
+    "crawl": "node scripts/crawl.mjs",
+    "checkout": "node scripts/checkout.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

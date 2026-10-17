@@ -28,10 +28,10 @@ Needs PHP 8.2+, MySQL or MariaDB, curl and Node.js.
 
 ```bash
 bash before/setup.sh
-cd .local/wp && php ../wp-cli.phar server --host=localhost --port=8082
+cd .local/wp && php ../wp-cli.phar server --host=127.0.0.1 --port=8082
 ```
 
-Admin: http://localhost:8082/wp-admin (admin / admin, another thing the audit flags).
+Admin: http://127.0.0.1:8082/wp-admin (admin / admin, another thing the audit flags).
 
 ## Photo credits
 
