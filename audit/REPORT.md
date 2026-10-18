@@ -66,7 +66,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 | P3 | Every plugin loads its CSS and JS on every page | 77 to 90 scripts and 53 to 69 stylesheets per page, ~1 MB unused JS, ~640 KB unused CSS | High | M |
 | P4 | Render-blocking files in the `<head>` | 53 to 120 render-blocking resources per page; first paint at 8 to 9 s on mobile | High | M |
 | P5 | jQuery loaded twice (WordPress copy + CDN copy in the `<head>`) for a date picker | Two jQuery builds; the second one replaces the first and breaks the date picker | Medium | S |
-| P6 | Fonts and icons from third parties | 17 to 23 third-party requests per page (Google Fonts, Font Awesome, code.jquery.com) | Medium | S |
+| P6 | Fonts and icons from third parties | 17 to 23 third-party requests per page (Google Fonts, Font Awesome, code.jquery.com); the Font Awesome plugin also asks for a `svg-with-js.css` file that returns 404 | Medium | S |
 | P7 | No page caching, slow server response | 2 to 9 s server time; checkout is the slowest | Medium | M |
 | P8 | Images without width and height | Lighthouse `unsized-images` fails on home | Low | S |
 
