@@ -6,7 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const SITE = ( process.env.SITE || 'http://127.0.0.1:8082' ).replace( /\/$/, '' );
+export const SITE = ( process.env.SITE || 'http://localhost:8082' ).replace( /\/$/, '' );
 export const LABEL = process.env.LABEL || 'before';
 export const CHROME = process.env.CHROME || undefined;
 

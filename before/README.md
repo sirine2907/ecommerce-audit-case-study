@@ -31,7 +31,7 @@ bash before/setup.sh
 cd .local/wp && php ../wp-cli.phar server --host=127.0.0.1 --port=8082
 ```
 
-Admin: http://127.0.0.1:8082/wp-admin (admin / admin, another thing the audit flags).
+Admin: http://localhost:8082/wp-admin (admin / admin, another thing the audit flags).
 
 ## Photo credits
 

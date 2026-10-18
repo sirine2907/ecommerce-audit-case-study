@@ -3,7 +3,7 @@
 #
 # Needs: PHP 8.2+, a MySQL/MariaDB server with a root user, curl, node (for the photo list).
 # Usage (from the repo root):   bash before/setup.sh
-# Then serve it:                cd .local/wp && php ../wp-cli.phar server --host=localhost --port=8082
+# Then serve it:                cd .local/wp && php ../wp-cli.phar server --host=127.0.0.1 --port=8082
 #
 # Settings can be changed with environment variables:
 DB_NAME="${DB_NAME:-fakhar_before}"
