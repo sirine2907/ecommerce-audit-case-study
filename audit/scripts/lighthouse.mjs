@@ -10,7 +10,7 @@ import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import * as chromeLauncher from 'chrome-launcher';
 import { chromium } from 'playwright';
-import { SITE, CHROME, RESULTS, getPages, saveJson } from './config.mjs';
+import { SITE, CHROME, CHROME_ARGS, RESULTS, getPages, saveJson } from './config.mjs';
 
 const RUNS = parseInt( process.env.RUNS || '3', 10 );
 const pages = getPages();
@@ -19,7 +19,7 @@ const names = Object.keys( pages ).filter( ( name ) => ! only.length || only.inc
 
 const chrome = await chromeLauncher.launch( {
 	chromePath: CHROME || chromium.executablePath(),
-	chromeFlags: [ '--headless=new' ],
+	chromeFlags: [ '--headless=new', ...CHROME_ARGS ],
 } );
 
 // Cart and checkout are empty (or redirect) without a product in the cart.

@@ -5,13 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { SITE, CHROME, RESULTS, getPages, saveJson } from './config.mjs';
+import { SITE, CHROME, CHROME_ARGS, RESULTS, getPages, saveJson } from './config.mjs';
 
 const pages = getPages();
 const dir = path.join( RESULTS, 'checkout' );
 fs.mkdirSync( dir, { recursive: true } );
 
-const browser = await chromium.launch( { executablePath: CHROME } );
+const browser = await chromium.launch( { executablePath: CHROME, args: CHROME_ARGS } );
 const context = await browser.newContext( { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } );
 const page = await context.newPage();
 

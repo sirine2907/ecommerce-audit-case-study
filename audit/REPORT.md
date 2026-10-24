@@ -6,7 +6,7 @@ All numbers come from the files in [results/before/](results/before/) and can be
 
 ## Summary
 
-- **The site is slow on phones.** Mobile performance scores between 29 and 48. The home page weighs **18.8 MB** and its main image takes **51 s** to show on a simulated 4G phone. Almost all of that weight is camera-size photos.
+- **The site is slow on phones.** Mobile performance scores between 37 and 55. The home page weighs **18.8 MB** and its main image takes **52 s** to show on a simulated 4G phone. Almost all of that weight is camera-size photos.
 - **Every page loads code it does not use**: about 155 requests, 1 MB of unused JavaScript and 640 KB of unused CSS, on every page, from 11 plugins and a page builder.
 - **The checkout asks too much.** 27 fields, 23 of them required, and you cannot buy without creating an account.
 - **Search engines are told to stay away.** All 54 pages are `noindex`, none has a meta description or canonical URL, and there is no sitemap.
@@ -24,7 +24,9 @@ All numbers come from the files in [results/before/](results/before/) and can be
 
 Six pages were tested: home, shop, one category, one product, cart and checkout.
 
-The site runs on PHP's built-in server on a laptop, so server response times (2 to 9 s) are higher than on real hosting. They are still useful to compare before and after on the same machine.
+The site runs on PHP's built-in server on a laptop, so server response times (1.6 to 3.3 s) are higher than on real hosting. They are still useful to compare before and after on the same machine.
+
+On Windows, Chromium tries IPv6 first for `localhost` and waits for each refused connection before falling back to IPv4, which made every request slower. The scripts now send `localhost` straight to `127.0.0.1` (see `CHROME_ARGS` in `scripts/config.mjs`), and the baseline below was measured again that way so the before and after numbers are comparable.
 
 ## Scorecard
 
@@ -32,23 +34,23 @@ Mobile Lighthouse scores (out of 100):
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | ---: | ---: | ---: | ---: |
-| Home | 35 | 94 | 77 | 58 |
-| Shop | 33 | 94 | 73 | 58 |
-| Category | 48 | 94 | 73 | 50 |
-| Product | 33 | 94 | 77 | 50 |
-| Cart | 42 | 97 | 77 | 50 |
-| Checkout | 29 | 88 | 77 | 54 |
+| Home | 48 | 94 | 77 | 58 |
+| Shop | 55 | 94 | 73 | 58 |
+| Category | 55 | 94 | 73 | 58 |
+| Product | 48 | 94 | 77 | 50 |
+| Cart | 49 | 97 | 77 | 50 |
+| Checkout | 37 | 88 | 77 | 54 |
 
 Key mobile numbers:
 
 | Page | LCP | Total blocking time | Page weight | Requests |
 | --- | ---: | ---: | ---: | ---: |
-| Home | 51.4 s | 857 ms | 18.8 MB | 188 |
-| Shop | 10.1 s | 1,055 ms | 3.7 MB | 157 |
-| Category | 10.4 s | 336 ms | 3.6 MB | 154 |
-| Product | 50.3 s | 987 ms | 16.1 MB | 160 |
-| Cart | 10.0 s | 507 ms | 4.4 MB | 159 |
-| Checkout | 9.4 s | 1,601 ms | 4.4 MB | 159 |
+| Home | 52.2 s | 327 ms | 18.8 MB | 188 |
+| Shop | 10.6 s | 102 ms | 3.7 MB | 158 |
+| Category | 11.0 s | 133 ms | 3.6 MB | 155 |
+| Product | 50.1 s | 324 ms | 16.1 MB | 160 |
+| Cart | 11.8 s | 287 ms | 4.4 MB | 159 |
+| Checkout | 9.4 s | 730 ms | 4.4 MB | 159 |
 
 Good LCP is under 2.5 s, good blocking time is under 200 ms.
 
@@ -62,12 +64,12 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 | # | Finding | Evidence | Severity | Effort |
 | --- | --- | --- | --- | --- |
 | P1 | Photos are uploaded straight from the camera and served at full size | Home: 14.8 MB of images out of 18.8 MB. Three snippets turn off WordPress's resizing, `srcset` and lazy loading | High | S |
-| P2 | Home page slider and full-size gallery built with Elementor | LCP 51 s on mobile; the slider image is the LCP element and is not preloaded | High | M |
+| P2 | Home page slider and full-size gallery built with Elementor | LCP 52 s on mobile; the slider image is the LCP element and is not preloaded | High | M |
 | P3 | Every plugin loads its CSS and JS on every page | 77 to 90 scripts and 53 to 69 stylesheets per page, ~1 MB unused JS, ~640 KB unused CSS | High | M |
 | P4 | Render-blocking files in the `<head>` | 53 to 120 render-blocking resources per page; first paint at 8 to 9 s on mobile | High | M |
 | P5 | jQuery loaded twice (WordPress copy + CDN copy in the `<head>`) for a date picker | Two jQuery builds; the second one replaces the first and breaks the date picker | Medium | S |
 | P6 | Fonts and icons from third parties | 17 to 23 third-party requests per page (Google Fonts, Font Awesome, code.jquery.com); the Font Awesome plugin also asks for a `svg-with-js.css` file that returns 404 | Medium | S |
-| P7 | No page caching, slow server response | 2 to 9 s server time; checkout is the slowest | Medium | M |
+| P7 | No page caching, slow server response | 1.6 to 3.3 s server time; cart and checkout are the slowest | Medium | M |
 | P8 | Images without width and height | Lighthouse `unsized-images` fails on home | Low | S |
 
 ### Checkout and UX
@@ -130,7 +132,7 @@ Ordered by impact for the effort. Each step is its own commit, and the site is m
 | --- | --- | --- |
 | 1. Images | P1, P8: remove the snippets, regenerate sizes, convert to WebP, add `width`/`height` | Home under 2 MB, LCP drops sharply |
 | 2. Home page | P2: replace the slider with one static hero image, preloaded | LCP under 2.5 s on mobile |
-| 3. Plugins | P3, P5, P6, C5, C7, X2, X4: remove unused plugins, update the rest, load plugin assets only where needed, drop CDN jQuery, self-host fonts | Requests under 60, blocking time under 200 ms |
+| 3. Plugins | P3, P5, P6, C5, C7, X2, X4: remove unused plugins, update the rest, load plugin assets only where needed, drop CDN jQuery, self-host fonts | Requests under 60, first paint under 3 s |
 | 4. Checkout | C1 to C4: guest checkout, remove extra fields, ship to billing address by default, Tunisia only | 3 steps, about 10 fields |
 | 5. SEO | S1 to S8: allow indexing, sitemap, descriptions, canonical, unique product names, fix links, alt text | SEO score 90+ |
 | 6. Accessibility | A1 to A6: restore focus outline, darker colours, name the buttons, label the field | No axe violations, accessibility 95+ |
@@ -140,8 +142,8 @@ Targets for the "after" site, mobile:
 
 | Metric | Before | Target |
 | --- | --- | --- |
-| Performance score | 29 to 48 | 90+ |
-| LCP | 9.4 to 51.4 s | under 2.5 s |
+| Performance score | 37 to 55 | 90+ |
+| LCP | 9.4 to 52.2 s | under 2.5 s |
 | Home page weight | 18.8 MB | under 1.5 MB |
 | Checkout fields | 27 (23 required) + account | about 10, guest checkout |
 | Accessibility score | 88 to 97 | 95+ and no axe violations |

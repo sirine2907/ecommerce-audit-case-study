@@ -2,9 +2,9 @@
 // like a customer: home -> shop -> a category -> a product.
 // Usage: node scripts/find-pages.mjs
 import { chromium } from 'playwright';
-import { SITE, CHROME, savePages } from './config.mjs';
+import { SITE, CHROME, CHROME_ARGS, savePages } from './config.mjs';
 
-const browser = await chromium.launch( { executablePath: CHROME } );
+const browser = await chromium.launch( { executablePath: CHROME, args: CHROME_ARGS } );
 const page = await browser.newPage();
 
 await page.goto( SITE + '/', { waitUntil: 'domcontentloaded' } );

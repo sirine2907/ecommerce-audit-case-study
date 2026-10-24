@@ -3,10 +3,10 @@
 // Saves results/<LABEL>/axe.json: the number of problems per page and the details.
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { SITE, CHROME, getPages, saveJson } from './config.mjs';
+import { SITE, CHROME, CHROME_ARGS, getPages, saveJson } from './config.mjs';
 
 const pages = getPages();
-const browser = await chromium.launch( { executablePath: CHROME } );
+const browser = await chromium.launch( { executablePath: CHROME, args: CHROME_ARGS } );
 const results = {};
 
 for ( const [ device, viewport ] of [ [ 'mobile', { width: 360, height: 780 } ], [ 'desktop', { width: 1440, height: 900 } ] ] ) {

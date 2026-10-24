@@ -6,14 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { SITE, CHROME, RESULTS, BREAKPOINTS, getPages, saveJson } from './config.mjs';
+import { SITE, CHROME, CHROME_ARGS, RESULTS, BREAKPOINTS, getPages, saveJson } from './config.mjs';
 
 const full = process.argv.includes( '--full' );
 const pages = getPages();
 const dir = path.join( RESULTS, 'screenshots' );
 fs.mkdirSync( dir, { recursive: true } );
 
-const browser = await chromium.launch( { executablePath: CHROME } );
+const browser = await chromium.launch( { executablePath: CHROME, args: CHROME_ARGS } );
 const report = {};
 
 for ( const width of BREAKPOINTS ) {
