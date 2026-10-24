@@ -49,6 +49,8 @@ echo "Moving the site to $SITE_URL"
 $WP search-replace "$BEFORE_URL" "$SITE_URL" --all-tables --quiet
 # Elementor saves its data as JSON, where slashes are escaped.
 $WP search-replace "${BEFORE_URL//\//\\/}" "${SITE_URL//\//\\/}" --all-tables --quiet
+# Elementor caches its CSS in files that still hold the old address.
+$WP elementor flush-css
 
 echo "Copying the fixed code"
 cp "$ROOT/after/mu-plugins/"*.php "$WP_DIR/wp-content/mu-plugins/"
