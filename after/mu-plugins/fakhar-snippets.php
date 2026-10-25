@@ -3,20 +3,26 @@
  * Plugin Name: Fakhar snippets
  * Description: Small tweaks copied from forums and tutorials over time.
  *
- * This file is part of the "before" site. It is what a shop owner
- * typically ends up with: code pasted from blog posts to fix one
- * problem at a time, without measuring what it costs. The audit
- * looks at each snippet and the fixes remove or replace them.
+ * This file started as an exact copy of the "before" site's snippets:
+ * code pasted from blog posts to fix one problem at a time, without
+ * measuring what it costs. Each fix removes or replaces a snippet,
+ * with a comment that points to the finding in the audit report.
  */
 
-// "My photos look blurry" -> keep the original upload instead of the 2560px copy.
-add_filter( 'big_image_size_threshold', '__return_false' );
+// Audit P1: the three image snippets that were here turned off WordPress's
+// 2560 px copy of big uploads, lazy loading and srcset, so every visitor got
+// the camera original (3 to 11 MB). They are removed: WordPress's defaults
+// already do the right thing.
 
-// "Images pop in when I scroll" -> turn off lazy loading.
-add_filter( 'wp_lazy_loading_enabled', '__return_false' );
-
-// "Wrong image size on mobile" -> always use the full image, no srcset.
-add_filter( 'wp_calculate_image_srcset', '__return_false' );
+// Save the smaller copies WordPress makes of each photo as WebP instead of JPEG.
+// Same quality, about a third lighter. Every browser in use today shows WebP.
+add_filter(
+	'image_editor_output_format',
+	function ( $formats ) {
+		$formats['image/jpeg'] = 'image/webp';
+		return $formats;
+	}
+);
 
 // Date picker style for the birthday field.
 add_action(
