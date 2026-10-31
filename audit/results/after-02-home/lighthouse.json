@@ -1,0 +1,179 @@
+{
+  "mobile": {
+    "home": {
+      "performance": 51,
+      "accessibility": 93,
+      "bestPractices": 77,
+      "seo": 58,
+      "fcp": 8.59,
+      "lcp": 13.95,
+      "tbt": 252,
+      "cls": 0,
+      "speedIndex": 10.53,
+      "serverResponseMs": 1699,
+      "pageWeightKb": 4018,
+      "requests": 158,
+      "resources": {
+        "total": {
+          "requests": 158,
+          "kb": 4018
+        },
+        "script": {
+          "requests": 77,
+          "kb": 2159
+        },
+        "stylesheet": {
+          "requests": 55,
+          "kb": 837
+        },
+        "image": {
+          "requests": 7,
+          "kb": 564
+        },
+        "font": {
+          "requests": 8,
+          "kb": 261
+        },
+        "document": {
+          "requests": 1,
+          "kb": 189
+        },
+        "other": {
+          "requests": 10,
+          "kb": 7
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 19,
+          "kb": 213
+        }
+      },
+      "renderBlocking": 53,
+      "unusedJsKb": 1038,
+      "unusedCssKb": 655,
+      "failedAudits": [
+        "is-on-https",
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "total-blocking-time",
+        "max-potential-fid",
+        "errors-in-console",
+        "server-response-time",
+        "interactive",
+        "mainthread-work-breakdown",
+        "color-contrast",
+        "heading-order",
+        "link-name",
+        "total-byte-weight",
+        "unminified-css",
+        "unminified-javascript",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "cache-insight",
+        "document-latency-insight",
+        "duplicated-javascript-insight",
+        "image-delivery-insight",
+        "lcp-breakdown-insight",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  },
+  "desktop": {
+    "home": {
+      "performance": 60,
+      "accessibility": 93,
+      "bestPractices": 77,
+      "seo": 58,
+      "fcp": 1.71,
+      "lcp": 2.94,
+      "tbt": 0,
+      "cls": 0.198,
+      "speedIndex": 3.53,
+      "serverResponseMs": 1691,
+      "pageWeightKb": 4911,
+      "requests": 166,
+      "resources": {
+        "total": {
+          "requests": 166,
+          "kb": 4911
+        },
+        "script": {
+          "requests": 77,
+          "kb": 2159
+        },
+        "image": {
+          "requests": 15,
+          "kb": 1459
+        },
+        "stylesheet": {
+          "requests": 55,
+          "kb": 837
+        },
+        "font": {
+          "requests": 8,
+          "kb": 261
+        },
+        "document": {
+          "requests": 1,
+          "kb": 189
+        },
+        "other": {
+          "requests": 10,
+          "kb": 5
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 19,
+          "kb": 213
+        }
+      },
+      "renderBlocking": 53,
+      "unusedJsKb": 1039,
+      "unusedCssKb": 661,
+      "failedAudits": [
+        "is-on-https",
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "cumulative-layout-shift",
+        "errors-in-console",
+        "server-response-time",
+        "interactive",
+        "layout-shifts",
+        "color-contrast",
+        "heading-order",
+        "link-name",
+        "total-byte-weight",
+        "unminified-css",
+        "unminified-javascript",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "cache-insight",
+        "cls-culprits-insight",
+        "document-latency-insight",
+        "duplicated-javascript-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "lcp-breakdown-insight",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  }
+}
