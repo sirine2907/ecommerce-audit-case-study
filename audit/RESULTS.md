@@ -50,3 +50,35 @@ What this shows:
 - On desktop, LCP is close to the 2.5 s target.
 - On mobile, the page still paints nothing for 8.6 s. The 53 render-blocking files are now the main problem, and the next fix deals with them.
 - Elementor is no longer used by any page, but it still loads its files everywhere. Removing it is part of fix 03.
+
+## 03: Plugins (P3 to P6, C5, C7, X2, X4)
+
+Removed six plugins that nothing used any more or that cost more than they gave: Elementor and its add-on pack (no page uses them after fix 02), the product filter (installed but never set up, yet it loaded 46 files on every page), quick view, the wishlist (no list was ever saved, and it caused a 401 error on every page), and the Font Awesome plugin. Updated the two plugins that were behind. Replaced the CDN copy of jQuery with the date picker WordPress already ships, loaded on the checkout only. Contact Form 7 now loads only on the two pages with a form. The theme serves its Google Fonts from the shop's own server. Files: [after/fixes/03-plugins.sh](../after/fixes/03-plugins.sh), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php).
+
+Mobile:
+
+| Page | Performance | First paint | LCP | Weight | Requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 48 → 61 | 9.3 → 5.7 s | 52.2 → 9.3 s | 18.8 → 1.9 MB | 188 → 64 |
+| Shop | 55 → 61 | 8.6 → 5.6 s | 10.6 → 8.9 s | 3.7 → 2.0 MB | 158 → 59 |
+| Category | 55 → 62 | 8.3 → 5.4 s | 11.0 → 7.7 s | 3.6 → 1.8 MB | 155 → 56 |
+| Product | 48 → 61 | 8.7 → 5.4 s | 50.1 → 10.9 s | 16.1 → 2.2 MB | 160 → 65 |
+| Cart | 49 → 56 | 9.0 → 5.9 s | 11.8 → 9.5 s | 4.4 → 2.3 MB | 159 → 62 |
+| Checkout | 37 → 53 | 9.4 → 6.8 s | 9.4 → 6.8 s | 4.4 → 2.4 MB | 159 → 65 |
+
+Before → after fix 03, so the first two fixes are included.
+
+Desktop performance is now 85 to 93 on every page (it was 60 to 77). Best practices went from 73 to 77 up to 100 on every page, because the console errors, the 404 and the third-party files are gone.
+
+| Every page | Before | After |
+| --- | ---: | ---: |
+| Third-party requests | 17 to 23 | 0 |
+| Unused JavaScript | 0.9 to 1.2 MB | 75 to 127 KB |
+| Render-blocking files | 53 to 120 | 18 to 38 |
+
+What this shows:
+
+- This fix did more for speed than the two image fixes together. Most of the time went to files the pages never used.
+- A test order still goes through, so removing the plugins broke nothing in the checkout.
+- One thing went wrong while testing it: turning off the theme's copy of Font Awesome left two empty boxes where the product zoom and sort menu icons were. The theme still uses those icons, so that copy stays. It is served from the shop's own server, so it costs no third-party request.
+- Mobile is still at 53 to 62. Two things are left: the server takes 1.6 to 3 s to answer (fix 07, page caching), and the theme and WooCommerce still load about 450 KB of CSS that each page mostly does not use.

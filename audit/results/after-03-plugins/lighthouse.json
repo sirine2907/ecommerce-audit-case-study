@@ -1,0 +1,922 @@
+{
+  "mobile": {
+    "home": {
+      "performance": 61,
+      "accessibility": 96,
+      "bestPractices": 100,
+      "seo": 61,
+      "fcp": 5.71,
+      "lcp": 9.31,
+      "tbt": 5,
+      "cls": 0,
+      "speedIndex": 5.71,
+      "serverResponseMs": 1463,
+      "pageWeightKb": 1949,
+      "requests": 64,
+      "resources": {
+        "total": {
+          "requests": 64,
+          "kb": 1948
+        },
+        "image": {
+          "requests": 7,
+          "kb": 564
+        },
+        "stylesheet": {
+          "requests": 15,
+          "kb": 525
+        },
+        "script": {
+          "requests": 30,
+          "kb": 443
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 148
+        },
+        "other": {
+          "requests": 3,
+          "kb": 6
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 20,
+      "unusedJsKb": 75,
+      "unusedCssKb": 481,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "mainthread-work-breakdown",
+        "bootup-time",
+        "color-contrast",
+        "heading-order",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "shop": {
+      "performance": 61,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 5.56,
+      "lcp": 8.86,
+      "tbt": 12,
+      "cls": 0,
+      "speedIndex": 5.56,
+      "serverResponseMs": 1492,
+      "pageWeightKb": 2039,
+      "requests": 59,
+      "resources": {
+        "total": {
+          "requests": 59,
+          "kb": 2039
+        },
+        "image": {
+          "requests": 9,
+          "kb": 731
+        },
+        "stylesheet": {
+          "requests": 13,
+          "kb": 502
+        },
+        "script": {
+          "requests": 26,
+          "kb": 402
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 138
+        },
+        "other": {
+          "requests": 2,
+          "kb": 5
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 18,
+      "unusedJsKb": 75,
+      "unusedCssKb": 445,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "color-contrast",
+        "link-name",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "cache-insight",
+        "document-latency-insight",
+        "forced-reflow-insight",
+        "image-delivery-insight",
+        "lcp-discovery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "category": {
+      "performance": 62,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 5.41,
+      "lcp": 7.67,
+      "tbt": 21,
+      "cls": 0,
+      "speedIndex": 5.41,
+      "serverResponseMs": 1424,
+      "pageWeightKb": 1770,
+      "requests": 56,
+      "resources": {
+        "total": {
+          "requests": 56,
+          "kb": 1769
+        },
+        "stylesheet": {
+          "requests": 13,
+          "kb": 502
+        },
+        "image": {
+          "requests": 6,
+          "kb": 487
+        },
+        "script": {
+          "requests": 26,
+          "kb": 402
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 112
+        },
+        "other": {
+          "requests": 2,
+          "kb": 5
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 18,
+      "unusedJsKb": 75,
+      "unusedCssKb": 448,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "product": {
+      "performance": 61,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 54,
+      "fcp": 5.41,
+      "lcp": 10.89,
+      "tbt": 0,
+      "cls": 0,
+      "speedIndex": 5.43,
+      "serverResponseMs": 1448,
+      "pageWeightKb": 2174,
+      "requests": 65,
+      "resources": {
+        "total": {
+          "requests": 65,
+          "kb": 2173
+        },
+        "image": {
+          "requests": 6,
+          "kb": 798
+        },
+        "stylesheet": {
+          "requests": 16,
+          "kb": 516
+        },
+        "script": {
+          "requests": 32,
+          "kb": 476
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 116
+        },
+        "other": {
+          "requests": 2,
+          "kb": 5
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 21,
+      "unusedJsKb": 99,
+      "unusedCssKb": 444,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "crawlable-anchors",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "image-delivery-insight",
+        "lcp-discovery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "cart": {
+      "performance": 56,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 54,
+      "fcp": 5.86,
+      "lcp": 9.46,
+      "tbt": 156,
+      "cls": 0,
+      "speedIndex": 7.92,
+      "serverResponseMs": 1542,
+      "pageWeightKb": 2343,
+      "requests": 62,
+      "resources": {
+        "total": {
+          "requests": 62,
+          "kb": 2343
+        },
+        "script": {
+          "requests": 36,
+          "kb": 1312
+        },
+        "stylesheet": {
+          "requests": 14,
+          "kb": 517
+        },
+        "font": {
+          "requests": 8,
+          "kb": 261
+        },
+        "document": {
+          "requests": 1,
+          "kb": 173
+        },
+        "image": {
+          "requests": 1,
+          "kb": 74
+        },
+        "other": {
+          "requests": 2,
+          "kb": 8
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 23,
+      "unusedJsKb": 127,
+      "unusedCssKb": 471,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "max-potential-fid",
+        "server-response-time",
+        "interactive",
+        "mainthread-work-breakdown",
+        "valid-source-maps",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "crawlable-anchors",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "forced-reflow-insight",
+        "image-delivery-insight",
+        "lcp-breakdown-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "checkout": {
+      "performance": 53,
+      "accessibility": 88,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 6.76,
+      "lcp": 6.76,
+      "tbt": 344,
+      "cls": 0,
+      "speedIndex": 6.76,
+      "serverResponseMs": 1498,
+      "pageWeightKb": 2389,
+      "requests": 65,
+      "resources": {
+        "total": {
+          "requests": 65,
+          "kb": 2389
+        },
+        "script": {
+          "requests": 39,
+          "kb": 1381
+        },
+        "stylesheet": {
+          "requests": 14,
+          "kb": 517
+        },
+        "font": {
+          "requests": 8,
+          "kb": 278
+        },
+        "document": {
+          "requests": 1,
+          "kb": 200
+        },
+        "other": {
+          "requests": 3,
+          "kb": 14
+        },
+        "image": {
+          "requests": 0,
+          "kb": 0
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 38,
+      "unusedJsKb": 106,
+      "unusedCssKb": 465,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "total-blocking-time",
+        "max-potential-fid",
+        "server-response-time",
+        "interactive",
+        "mainthread-work-breakdown",
+        "valid-source-maps",
+        "color-contrast",
+        "heading-order",
+        "label-content-name-mismatch",
+        "label",
+        "link-in-text-block",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "cache-insight",
+        "document-latency-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  },
+  "desktop": {
+    "home": {
+      "performance": 89,
+      "accessibility": 96,
+      "bestPractices": 100,
+      "seo": 61,
+      "fcp": 1.09,
+      "lcp": 1.71,
+      "tbt": 0,
+      "cls": 0.005,
+      "speedIndex": 1.62,
+      "serverResponseMs": 1409,
+      "pageWeightKb": 2325,
+      "requests": 72,
+      "resources": {
+        "total": {
+          "requests": 72,
+          "kb": 2324
+        },
+        "image": {
+          "requests": 15,
+          "kb": 938
+        },
+        "stylesheet": {
+          "requests": 15,
+          "kb": 525
+        },
+        "script": {
+          "requests": 30,
+          "kb": 443
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 148
+        },
+        "other": {
+          "requests": 3,
+          "kb": 9
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 20,
+      "unusedJsKb": 75,
+      "unusedCssKb": 485,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "color-contrast",
+        "heading-order",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "ard-schema",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "shop": {
+      "performance": 88,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 1.04,
+      "lcp": 1.87,
+      "tbt": 0,
+      "cls": 0.009,
+      "speedIndex": 1.56,
+      "serverResponseMs": 1392,
+      "pageWeightKb": 1728,
+      "requests": 65,
+      "resources": {
+        "total": {
+          "requests": 65,
+          "kb": 1728
+        },
+        "stylesheet": {
+          "requests": 13,
+          "kb": 502
+        },
+        "image": {
+          "requests": 15,
+          "kb": 418
+        },
+        "script": {
+          "requests": 26,
+          "kb": 402
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 138
+        },
+        "other": {
+          "requests": 2,
+          "kb": 8
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 18,
+      "unusedJsKb": 75,
+      "unusedCssKb": 460,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "color-contrast",
+        "link-name",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "ard-schema",
+        "cache-insight",
+        "document-latency-insight",
+        "image-delivery-insight",
+        "lcp-discovery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "category": {
+      "performance": 91,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 1.05,
+      "lcp": 1.53,
+      "tbt": 0,
+      "cls": 0.007,
+      "speedIndex": 1.56,
+      "serverResponseMs": 1386,
+      "pageWeightKb": 1462,
+      "requests": 56,
+      "resources": {
+        "total": {
+          "requests": 56,
+          "kb": 1462
+        },
+        "stylesheet": {
+          "requests": 13,
+          "kb": 502
+        },
+        "script": {
+          "requests": 26,
+          "kb": 402
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "image": {
+          "requests": 6,
+          "kb": 177
+        },
+        "document": {
+          "requests": 1,
+          "kb": 112
+        },
+        "other": {
+          "requests": 2,
+          "kb": 8
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 18,
+      "unusedJsKb": 75,
+      "unusedCssKb": 463,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "product": {
+      "performance": 85,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 54,
+      "fcp": 1.05,
+      "lcp": 2.16,
+      "tbt": 0,
+      "cls": 0.013,
+      "speedIndex": 1.73,
+      "serverResponseMs": 1401,
+      "pageWeightKb": 2179,
+      "requests": 66,
+      "resources": {
+        "total": {
+          "requests": 66,
+          "kb": 2178
+        },
+        "image": {
+          "requests": 7,
+          "kb": 801
+        },
+        "stylesheet": {
+          "requests": 16,
+          "kb": 516
+        },
+        "script": {
+          "requests": 32,
+          "kb": 476
+        },
+        "font": {
+          "requests": 8,
+          "kb": 262
+        },
+        "document": {
+          "requests": 1,
+          "kb": 116
+        },
+        "other": {
+          "requests": 2,
+          "kb": 8
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 21,
+      "unusedJsKb": 98,
+      "unusedCssKb": 459,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "crawlable-anchors",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "image-delivery-insight",
+        "lcp-discovery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "cart": {
+      "performance": 93,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 54,
+      "fcp": 1.13,
+      "lcp": 1.13,
+      "tbt": 16,
+      "cls": 0.006,
+      "speedIndex": 1.7,
+      "serverResponseMs": 1480,
+      "pageWeightKb": 2299,
+      "requests": 62,
+      "resources": {
+        "total": {
+          "requests": 62,
+          "kb": 2298
+        },
+        "script": {
+          "requests": 36,
+          "kb": 1312
+        },
+        "stylesheet": {
+          "requests": 14,
+          "kb": 517
+        },
+        "font": {
+          "requests": 8,
+          "kb": 261
+        },
+        "document": {
+          "requests": 1,
+          "kb": 173
+        },
+        "image": {
+          "requests": 1,
+          "kb": 29
+        },
+        "other": {
+          "requests": 2,
+          "kb": 8
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 23,
+      "unusedJsKb": 127,
+      "unusedCssKb": 480,
+      "failedAudits": [
+        "first-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "valid-source-maps",
+        "color-contrast",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "crawlable-anchors",
+        "is-crawlable",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "image-delivery-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "checkout": {
+      "performance": 89,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "seo": 58,
+      "fcp": 1.33,
+      "lcp": 1.33,
+      "tbt": 32,
+      "cls": 0.011,
+      "speedIndex": 2.1,
+      "serverResponseMs": 1476,
+      "pageWeightKb": 2389,
+      "requests": 65,
+      "resources": {
+        "total": {
+          "requests": 65,
+          "kb": 2389
+        },
+        "script": {
+          "requests": 39,
+          "kb": 1381
+        },
+        "stylesheet": {
+          "requests": 14,
+          "kb": 517
+        },
+        "font": {
+          "requests": 8,
+          "kb": 278
+        },
+        "document": {
+          "requests": 1,
+          "kb": 200
+        },
+        "other": {
+          "requests": 3,
+          "kb": 14
+        },
+        "image": {
+          "requests": 0,
+          "kb": 0
+        },
+        "media": {
+          "requests": 0,
+          "kb": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "kb": 0
+        }
+      },
+      "renderBlocking": 38,
+      "unusedJsKb": 106,
+      "unusedCssKb": 472,
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "server-response-time",
+        "interactive",
+        "valid-source-maps",
+        "color-contrast",
+        "heading-order",
+        "label-content-name-mismatch",
+        "label",
+        "unminified-css",
+        "unused-css-rules",
+        "unused-javascript",
+        "meta-description",
+        "is-crawlable",
+        "agent-accessibility-tree",
+        "cache-insight",
+        "document-latency-insight",
+        "font-display-insight",
+        "forced-reflow-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  }
+}

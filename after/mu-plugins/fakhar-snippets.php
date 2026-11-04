@@ -24,16 +24,27 @@ add_filter(
 	}
 );
 
-// Date picker style for the birthday field.
+// Audit P5, C5: this used to print a second copy of jQuery (and jQuery UI) from
+// a CDN in the <head> of every page. It blocked the first paint, and it replaced
+// WordPress's jQuery after plugins had already used it, which broke the date
+// picker. WordPress already ships the date picker, so load that one, and only
+// on the checkout where the birthday field is.
 add_action(
-	'wp_head',
+	'wp_enqueue_scripts',
 	function () {
-		echo '<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">' . "\n";
-		echo '<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>' . "\n";
-		echo '<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>' . "\n";
-	},
-	1
+		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+			wp_enqueue_script( 'jquery-ui-datepicker' );
+		}
+	}
 );
+
+// Audit P3: Contact Form 7 loads its files on every page, but only the home
+// page (newsletter) and the contact page have a form.
+add_filter( 'wpcf7_load_js', 'fakhar_page_has_form' );
+add_filter( 'wpcf7_load_css', 'fakhar_page_has_form' );
+function fakhar_page_has_form() {
+	return is_front_page() || is_page( 'contact' );
+}
 
 // More information about our customers at checkout.
 add_filter(
@@ -93,6 +104,8 @@ add_action(
 		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ) {
 			return;
 		}
+		// jQuery( function () {} ) waits until the page has loaded, so the date
+		// picker file printed further down in the footer is there by then.
 		echo "<script>jQuery(function($){ $('#billing_birthday').datepicker({ changeYear: true, yearRange: '1940:2010' }); });</script>";
 	}
 );
