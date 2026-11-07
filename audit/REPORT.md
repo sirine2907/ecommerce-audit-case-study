@@ -83,6 +83,8 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 | C5 | Birthday date picker is broken | Caused by P5 | Low | S |
 | C6 | Currency shows as `د.ت` on a French site | Should read `DT` | Low | S |
 | C7 | Wishlist plugin calls the REST API on every page and gets a 401 | Console error on all pages, also lowers Best practices | Low | S |
+| C8 | Phone number is optional on a cash-on-delivery shop | The delivery person has no way to reach the customer. Found while fixing the checkout | High | S |
+| C9 | Bank transfer is listed first and selected by default | Most orders are paid in cash on delivery. Found while fixing the checkout | Low | S |
 
 ### SEO
 
@@ -133,7 +135,7 @@ Ordered by impact for the effort. Each step is its own commit, and the site is m
 | 1. Images | P1, P8: remove the snippets, regenerate sizes, convert to WebP, add `width`/`height` | Home under 2 MB, LCP drops sharply |
 | 2. Home page | P2: replace the slider with one static hero image, preloaded | LCP under 2.5 s on mobile |
 | 3. Plugins | P3, P5, P6, C5, C7, X2, X4: remove unused plugins, update the rest, load plugin assets only where needed, drop CDN jQuery, self-host fonts | Requests under 60, first paint under 3 s |
-| 4. Checkout | C1 to C4: guest checkout, remove extra fields, ship to billing address by default, Tunisia only | 3 steps, about 10 fields |
+| 4. Checkout | C1 to C4, C6, C8, C9: guest checkout, remove extra fields, ship to billing address by default, Tunisia only | 3 steps, about 10 fields |
 | 5. SEO | S1 to S8: allow indexing, sitemap, descriptions, canonical, unique product names, fix links, alt text | SEO score 90+ |
 | 6. Accessibility | A1 to A6: restore focus outline, darker colours, name the buttons, label the field | No axe violations, accessibility 95+ |
 | 7. Caching and security | P7, X1, X3: page cache, strong admin password, clean up the snippets | Faster server response, no obvious holes |

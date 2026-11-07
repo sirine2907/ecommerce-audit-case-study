@@ -24,19 +24,11 @@ add_filter(
 	}
 );
 
-// Audit P5, C5: this used to print a second copy of jQuery (and jQuery UI) from
-// a CDN in the <head> of every page. It blocked the first paint, and it replaced
-// WordPress's jQuery after plugins had already used it, which broke the date
-// picker. WordPress already ships the date picker, so load that one, and only
-// on the checkout where the birthday field is.
-add_action(
-	'wp_enqueue_scripts',
-	function () {
-		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
-			wp_enqueue_script( 'jquery-ui-datepicker' );
-		}
-	}
-);
+// Audit P5, C5: a snippet here printed a second copy of jQuery (and jQuery UI)
+// from a CDN in the <head> of every page, for the birthday date picker. It
+// blocked the first paint and broke the date picker. Fix 03 swapped it for
+// WordPress's own date picker; fix 04 removed the birthday field, so the date
+// picker is gone too.
 
 // Audit P3: Contact Form 7 loads its files on every page, but only the home
 // page (newsletter) and the contact page have a form.
@@ -46,76 +38,39 @@ function fakhar_page_has_form() {
 	return is_front_page() || is_page( 'contact' );
 }
 
-// More information about our customers at checkout.
+// Audit C2: the checkout used to add five fields (e-mail twice, birthday, title,
+// "how did you hear about us") and make company and address line 2 required.
+// None of them is needed to deliver an order paid in cash. Now the checkout
+// asks only for what the delivery person needs.
 add_filter(
 	'woocommerce_checkout_fields',
 	function ( $fields ) {
-		$fields['billing']['billing_company']['required']   = true;
-		$fields['billing']['billing_address_2']['required'] = true;
-		$fields['billing']['billing_address_2']['label']    = 'Complément d\'adresse';
-
-		$fields['billing']['billing_email_confirm'] = array(
-			'type'     => 'email',
-			'label'    => 'Confirmez votre e-mail',
-			'required' => true,
-			'class'    => array( 'form-row-wide' ),
-			'priority' => 115,
-		);
-		$fields['billing']['billing_birthday'] = array(
-			'type'     => 'text',
-			'label'    => 'Date de naissance',
-			'required' => true,
-			'class'    => array( 'form-row-first' ),
-			'priority' => 125,
-		);
-		$fields['billing']['billing_gender'] = array(
-			'type'     => 'select',
-			'label'    => 'Civilité',
-			'required' => true,
-			'options'  => array(
-				''     => 'Choisir',
-				'mme'  => 'Madame',
-				'm'    => 'Monsieur',
-			),
-			'class'    => array( 'form-row-last' ),
-			'priority' => 126,
-		);
-		$fields['order']['order_source'] = array(
-			'type'     => 'select',
-			'label'    => 'Comment nous avez-vous connu ?',
-			'required' => true,
-			'options'  => array(
-				''          => 'Choisir',
-				'facebook'  => 'Facebook',
-				'instagram' => 'Instagram',
-				'ami'       => 'Un ami',
-				'salon'     => 'Un salon',
-				'autre'     => 'Autre',
-			),
-		);
+		foreach ( array( 'billing', 'shipping' ) as $group ) {
+			unset( $fields[ $group ][ $group . '_company' ] );
+			unset( $fields[ $group ][ $group . '_address_2' ] );
+			unset( $fields[ $group ][ $group . '_state' ] );
+		}
 		return $fields;
 	}
 );
 
-// Birthday date picker.
-add_action(
-	'wp_footer',
-	function () {
-		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ) {
-			return;
-		}
-		// jQuery( function () {} ) waits until the page has loaded, so the date
-		// picker file printed further down in the footer is there by then.
-		echo "<script>jQuery(function($){ $('#billing_birthday').datepicker({ changeYear: true, yearRange: '1940:2010' }); });</script>";
+// Many Tunisian addresses are given without a postcode, so it is optional.
+// This filter (not the one above) is the one WooCommerce's address rules use.
+add_filter(
+	'woocommerce_default_address_fields',
+	function ( $fields ) {
+		$fields['postcode']['required'] = false;
+		return $fields;
 	}
 );
 
-// Check that both e-mails are the same.
-add_action(
-	'woocommerce_checkout_process',
-	function () {
-		if ( isset( $_POST['billing_email'], $_POST['billing_email_confirm'] ) && $_POST['billing_email'] !== $_POST['billing_email_confirm'] ) { // phpcs:ignore WordPress.Security
-			wc_add_notice( 'Erreur', 'error' );
-		}
-	}
+// Audit C6: WooCommerce shows the Tunisian dinar as "د.ت", which reads oddly
+// on a French site. Shops and customers here write "DT".
+add_filter(
+	'woocommerce_currency_symbol',
+	function ( $symbol, $currency ) {
+		return 'TND' === $currency ? 'DT' : $symbol;
+	},
+	10,
+	2
 );

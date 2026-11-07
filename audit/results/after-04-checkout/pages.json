@@ -1,0 +1,8 @@
+{
+  "home": "/",
+  "shop": "/boutique/",
+  "category": "/categorie-produit/carreaux/",
+  "product": "/produit/frise-florale/",
+  "cart": "/panier/",
+  "checkout": "/commande/"
+}

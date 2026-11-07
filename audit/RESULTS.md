@@ -82,3 +82,36 @@ What this shows:
 - A test order still goes through, so removing the plugins broke nothing in the checkout.
 - One thing went wrong while testing it: turning off the theme's copy of Font Awesome left two empty boxes where the product zoom and sort menu icons were. The theme still uses those icons, so that copy stays. It is served from the shop's own server, so it costs no third-party request.
 - Mobile is still at 53 to 62. Two things are left: the server takes 1.6 to 3 s to answer (fix 07, page caching), and the theme and WooCommerce still load about 450 KB of CSS that each page mostly does not use.
+
+## 04: Checkout (C1 to C4, C6, C8, C9)
+
+Guest checkout. The extra fields are gone: e-mail twice, birthday, title, "how did you hear about us", company, address line 2 and region. The postcode is optional, and the second address form stays closed unless the customer asks for it. Tunisia is the only country, prices show "DT" instead of "د.ت", and the old date picker is gone with its field. Files: [after/fixes/04-checkout.sh](../after/fixes/04-checkout.sh), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php).
+
+Two more problems showed up while testing this fix, and are now in the report:
+
+- **C8:** the phone number was optional. On a cash-on-delivery shop it is how the delivery person reaches the customer, so it is now required.
+- **C9:** bank transfer was selected by default. Cash on delivery now comes first.
+
+Measured with `scripts/checkout.mjs`, which adds a product to the cart and places a real order:
+
+| | Before | After |
+| --- | ---: | ---: |
+| Fields shown | 27 | 9 |
+| Required fields | 23 | 7 |
+| Account required | Yes | No |
+| Countries in the list | 251 | 1 |
+| Time for the script to place an order | 64 s | 24 s |
+| Pages from product to confirmation | 4 | 4 |
+
+The 9 fields: first name, last name, country (one choice), street, city, postcode (optional), phone, e-mail, order notes (optional).
+
+Lighthouse, cart and checkout only (the pages this fix touched):
+
+| Page | Mobile performance | Mobile accessibility | Desktop performance |
+| --- | ---: | ---: | ---: |
+| Cart | 56 → 58 | 97 → 97 | 93 → 93 |
+| Checkout | 53 → 55 | 88 → 92 | 89 → 90 |
+
+Compared with fix 03. Accessibility on the checkout went up because the company field, which had no label (A4), is gone.
+
+The page count stays at 4 (product, cart, checkout, confirmation), which is already the "3 steps" of the brief once the product page is left out. What changed is how much each step asks.
