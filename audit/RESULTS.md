@@ -115,3 +115,53 @@ Lighthouse, cart and checkout only (the pages this fix touched):
 Compared with fix 03. Accessibility on the checkout went up because the company field, which had no label (A4), is gone.
 
 The page count stays at 4 (product, cart, checkout, confirmation), which is already the "3 steps" of the brief once the product page is left out. What changed is how much each step asks.
+
+## 05: SEO (S1 to S8)
+
+Search engines are allowed in again, and WordPress's own sitemap is back on, without the author pages that would show the admin's user name. A few lines in the snippets file print, without an SEO plugin:
+
+- a meta description on every page that should be found, taken from the product's description, the category's description or the page's excerpt;
+- a canonical URL on the shop and category pages;
+- Open Graph tags, so a shared link shows a title, a description and a photo.
+
+The data needed fixing too:
+
+- The five products called "Carreau peint à la main" got their own names and descriptions. Their old URLs redirect to the new ones.
+- Every product photo got alt text.
+- The five categories got descriptions.
+- The "Livraison et retours" page was written and published, and the Promotions page from the menu exists again.
+- The About page's two camera originals became resized image blocks with alt text.
+- WordPress's sample page and "Hello world!" post were deleted.
+
+Files: [after/fixes/05-seo.php](../after/fixes/05-seo.php), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php).
+
+Crawl of the whole site (`scripts/crawl.mjs`):
+
+| | Before | After |
+| --- | ---: | ---: |
+| Pages crawled | 54 | 51 |
+| Pages telling search engines to stay away | 54 | 1 (the cart, on purpose) |
+| Pages without a meta description | 54 | 1 (the cart) |
+| Pages without a canonical URL | 54 | 0 |
+| Pages with Open Graph tags | 0 | 50 |
+| Images without alt text | 38 | 0 |
+| Broken links | 2 | 0 |
+| Sitemap | 404 | 200 |
+
+Lighthouse SEO score:
+
+| Page | Mobile | Desktop |
+| --- | ---: | ---: |
+| Home | 58 → 100 | 58 → 100 |
+| Shop | 58 → 100 | 58 → 100 |
+| Category | 58 → 100 | 58 → 100 |
+| Product | 50 → 92 | 50 → 92 |
+| Cart | 50 → 54 | 50 → 54 |
+| Checkout | 54 → 58 | 54 → 58 |
+
+What this shows:
+
+- Cart and checkout stay low on purpose. WooCommerce tells search engines not to index them, and Lighthouse counts that against the score. Nobody should land on a checkout from Google.
+- The product page loses points for its quantity − and + buttons, which the theme builds as `javascript:void(0)` links. They are also a problem for keyboard users, so they are part of fix 06.
+- The crawler still finds titles shared by 2 to 4 URLs. These are the `?products-per-page=12/24/all` versions of the shop and category pages, and all of them now point their canonical URL to the real page, which is how search engines are told they are one page.
+- While doing this fix it turned out that the canonical URL was missing because the unused product filter plugin removed WordPress's own tag on every page. Removing that plugin in fix 03 had already brought it back on single pages.

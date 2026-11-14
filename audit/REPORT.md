@@ -92,8 +92,8 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 | --- | --- | --- | --- | --- |
 | S1 | Whole site is `noindex` | "Discourage search engines" was left on; 54 of 54 pages | High | S |
 | S2 | No meta descriptions | 54 of 54 pages | High | M |
-| S3 | No sitemap | `/sitemap.xml` returns 404 | Medium | S |
-| S4 | No canonical URLs, and `?products-per-page` creates duplicates | 54 of 54 pages without canonical; 8 titles shared by 2 to 5 URLs | Medium | S |
+| S3 | No sitemap | `/wp-sitemap.xml` returns 404: WordPress turns its sitemap off while the site is `noindex` | Medium | S |
+| S4 | No canonical URLs, and `?products-per-page` creates duplicates | 54 of 54 pages without canonical (the product filter plugin removes WordPress's own canonical tag, see fix 03); 8 titles shared by 2 to 5 URLs | Medium | S |
 | S5 | Five products with the same name | "Carreau peint à la main" × 5 | Medium | S |
 | S6 | Broken links | Menu link to deleted `/promotions/`, footer link to unpublished `?page_id=61` | Medium | S |
 | S7 | Images without alt text | 38 images | Medium | M |

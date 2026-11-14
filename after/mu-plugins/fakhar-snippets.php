@@ -74,3 +74,100 @@ add_filter(
 	10,
 	2
 );
+
+// Audit S2, S4, S8: SEO tags, without an SEO plugin. WordPress already prints
+// the title, and the canonical URL on single pages. This adds:
+// - a meta description: the product's description, the category's description,
+//   or the page's excerpt (Pages > Edit > Excerpt in the admin);
+// - a canonical URL on the shop and category pages, so "?orderby=" and
+//   "?products-per-page=" links count as the same page;
+// - Open Graph tags, so a link shared on Facebook or WhatsApp shows a photo.
+add_post_type_support( 'page', 'excerpt' );
+
+function fakhar_meta_description() {
+	$text = '';
+	if ( is_singular( 'product' ) ) {
+		$text = get_post_field( 'post_content', get_queried_object_id() );
+	} elseif ( is_product_taxonomy() ) {
+		$text = term_description();
+	} elseif ( is_shop() ) {
+		$text = get_post_field( 'post_excerpt', wc_get_page_id( 'shop' ) );
+	} elseif ( is_singular() ) {
+		$text = get_post_field( 'post_excerpt', get_queried_object_id() );
+	}
+	$text = trim( wp_strip_all_tags( strip_shortcodes( (string) $text ) ) );
+	return wp_html_excerpt( $text, 155, '…' );
+}
+
+function fakhar_canonical_url() {
+	if ( is_singular() ) {
+		return wp_get_canonical_url();
+	}
+	if ( is_shop() ) {
+		$url = get_permalink( wc_get_page_id( 'shop' ) );
+	} elseif ( is_product_taxonomy() ) {
+		$url = get_term_link( get_queried_object() );
+	} else {
+		return '';
+	}
+	$page = (int) get_query_var( 'paged' );
+	if ( $page > 1 ) {
+		$url = trailingslashit( $url ) . user_trailingslashit( 'page/' . $page );
+	}
+	return $url;
+}
+
+function fakhar_share_image() {
+	if ( is_singular() && has_post_thumbnail() ) {
+		return get_the_post_thumbnail_url( null, 'large' );
+	}
+	// Everywhere else, the photo at the top of the home page.
+	return (string) get_the_post_thumbnail_url( (int) get_option( 'page_on_front' ), 'large' );
+}
+
+add_action(
+	'wp_head',
+	function () {
+		// WooCommerce already tells search engines to skip these pages.
+		if ( is_cart() || is_checkout() || is_account_page() || is_search() || is_404() ) {
+			return;
+		}
+		$description = fakhar_meta_description();
+		$canonical   = fakhar_canonical_url();
+
+		if ( $description ) {
+			echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
+		}
+		if ( $canonical && ! is_singular() ) {
+			echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
+		}
+
+		$open_graph = array(
+			'og:type'        => is_singular( 'product' ) ? 'product' : 'website',
+			'og:site_name'   => get_bloginfo( 'name' ),
+			'og:locale'      => 'fr_FR',
+			'og:title'       => wp_get_document_title(),
+			'og:description' => $description,
+			'og:url'         => $canonical,
+			'og:image'       => fakhar_share_image(),
+		);
+		foreach ( $open_graph as $property => $content ) {
+			if ( $content ) {
+				echo '<meta property="' . esc_attr( $property ) . '" content="' . esc_attr( $content ) . '">' . "\n";
+			}
+		}
+	},
+	5
+);
+
+// Audit S3: the sitemap is WordPress's own (/wp-sitemap.xml), on again now that
+// the site can be indexed. Leave out the author pages: they only repeat the
+// shop's content, and they show the admin's user name.
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
