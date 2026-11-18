@@ -1,0 +1,282 @@
+{
+  "mobile": {
+    "home": {
+      "violations": 1,
+      "nodes": 45,
+      "byImpact": {
+        "serious": 45
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 45,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "shop": {
+      "violations": 2,
+      "nodes": 59,
+      "byImpact": {
+        "serious": 59
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 58,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 1,
+          "examples": [
+            ".next"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "violations": 1,
+      "nodes": 33,
+      "byImpact": {
+        "serious": 33
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 33,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "product": {
+      "violations": 1,
+      "nodes": 28,
+      "byImpact": {
+        "serious": 28
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 28,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "cart": {
+      "violations": 1,
+      "nodes": 18,
+      "byImpact": {
+        "serious": 18
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 18,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "checkout": {
+      "violations": 2,
+      "nodes": 22,
+      "byImpact": {
+        "serious": 22
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 21,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "count": 1,
+          "examples": [
+            ".showcoupon"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "home": {
+      "violations": 1,
+      "nodes": 35,
+      "byImpact": {
+        "serious": 35
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 35,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "shop": {
+      "violations": 2,
+      "nodes": 59,
+      "byImpact": {
+        "serious": 59
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 58,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "count": 1,
+          "examples": [
+            ".next"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "violations": 1,
+      "nodes": 32,
+      "byImpact": {
+        "serious": 32
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 32,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "product": {
+      "violations": 1,
+      "nodes": 28,
+      "byImpact": {
+        "serious": 28
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 28,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "cart": {
+      "violations": 1,
+      "nodes": 6,
+      "byImpact": {
+        "serious": 6
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 6,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        }
+      ]
+    },
+    "checkout": {
+      "violations": 2,
+      "nodes": 7,
+      "byImpact": {
+        "serious": 7
+      },
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 6,
+          "examples": [
+            ".topbar-content",
+            "a[href=\"tel:+21672000000\"]",
+            ".site-title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "count": 1,
+          "examples": [
+            ".showcoupon"
+          ]
+        }
+      ]
+    }
+  }
+}

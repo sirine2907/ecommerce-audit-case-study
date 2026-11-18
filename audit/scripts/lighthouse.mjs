@@ -95,8 +95,10 @@ for ( const formFactor of [ 'mobile', 'desktop' ] ) {
 		const html = runs.find( ( r ) => r.lhr === best ).html;
 		fs.writeFileSync( path.join( RESULTS, 'lighthouse', `${ formFactor }-${ name }.html` ), html );
 		results[ formFactor ][ name ] = summary( best );
+		// Save after each page, so a crash halfway keeps what was measured.
+		// Run again with only the missing pages, e.g. "node scripts/lighthouse.mjs checkout".
+		saveJson( 'lighthouse.json', results );
 	}
 }
 
-saveJson( 'lighthouse.json', results );
 await chrome.kill();
