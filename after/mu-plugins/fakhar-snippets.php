@@ -171,3 +171,52 @@ add_filter(
 	10,
 	2
 );
+
+// Found in fix 05 (not in the audit): the theme adds the quantity - and + with
+// JavaScript, as links to "javascript:void(0)". A keyboard user cannot use
+// them, screen readers call them "link", and search engines count them as
+// broken links. These are real buttons with a name, put on each side of the
+// quantity field. The theme sees them, adds no links of its own, and its
+// script still changes the number when they are clicked.
+add_action(
+	'woocommerce_before_quantity_input_field',
+	function () {
+		ob_start();
+	}
+);
+add_action(
+	'woocommerce_after_quantity_input_field',
+	function () {
+		$field = ob_get_clean(); // The hidden label and the quantity field.
+		if ( false !== strpos( $field, 'type="hidden"' ) ) {
+			echo $field; // Products sold one at a time have no quantity to change.
+			return;
+		}
+		$minus = '<button type="button" class="minus" aria-label="Enlever un"><span aria-hidden="true">−</span></button>';
+		$plus  = '<button type="button" class="plus" aria-label="Ajouter un"><span aria-hidden="true">+</span></button>';
+		echo str_replace( '<input', $minus . '<input', $field ) . $plus;
+	}
+);
+
+// Found in fix 06 (not in the audit): the shop's "previous" and "next" page links
+// show only an arrow icon, so screen readers had no name to read.
+add_filter(
+	'woocommerce_pagination_args',
+	function ( $args ) {
+		$args['prev_text'] .= '<span class="screen-reader-text">Page précédente</span>';
+		$args['next_text'] .= '<span class="screen-reader-text">Page suivante</span>';
+		return $args;
+	},
+	20
+);
+
+// Found in fix 06 (not in the audit): WooCommerce's "Cliquez ici pour saisir
+// votre code" link tells screen readers "Saisissez votre code promo" instead.
+// Someone using voice control says what they see, and the names don't match.
+// Without the aria-label, the link's name is its visible text.
+add_filter(
+	'woocommerce_checkout_coupon_message',
+	function ( $message ) {
+		return preg_replace( '/ aria-label="[^"]*"/', '', $message );
+	}
+);

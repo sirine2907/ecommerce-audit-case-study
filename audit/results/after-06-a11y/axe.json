@@ -1,0 +1,78 @@
+{
+  "mobile": {
+    "home": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "shop": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "category": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "product": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "cart": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "checkout": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    }
+  },
+  "desktop": {
+    "home": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "shop": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "category": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "product": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "cart": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    },
+    "checkout": {
+      "violations": 0,
+      "nodes": 0,
+      "byImpact": {},
+      "issues": []
+    }
+  }
+}

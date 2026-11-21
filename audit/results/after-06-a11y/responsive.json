@@ -1,0 +1,130 @@
+{
+  "360": {
+    "home": {
+      "sidewaysScroll": false,
+      "pageHeight": 7303,
+      "smallTapTargets": 1
+    },
+    "shop": {
+      "sidewaysScroll": false,
+      "pageHeight": 7422,
+      "smallTapTargets": 1
+    },
+    "category": {
+      "sidewaysScroll": false,
+      "pageHeight": 4272,
+      "smallTapTargets": 1
+    },
+    "product": {
+      "sidewaysScroll": false,
+      "pageHeight": 3474,
+      "smallTapTargets": 2
+    },
+    "cart": {
+      "sidewaysScroll": false,
+      "pageHeight": 1986,
+      "smallTapTargets": 2
+    },
+    "checkout": {
+      "sidewaysScroll": false,
+      "pageHeight": 3286,
+      "smallTapTargets": 7
+    }
+  },
+  "768": {
+    "home": {
+      "sidewaysScroll": false,
+      "pageHeight": 5155,
+      "smallTapTargets": 1
+    },
+    "shop": {
+      "sidewaysScroll": false,
+      "pageHeight": 4221,
+      "smallTapTargets": 4
+    },
+    "category": {
+      "sidewaysScroll": false,
+      "pageHeight": 2593,
+      "smallTapTargets": 4
+    },
+    "product": {
+      "sidewaysScroll": false,
+      "pageHeight": 2675,
+      "smallTapTargets": 1
+    },
+    "cart": {
+      "sidewaysScroll": false,
+      "pageHeight": 1620,
+      "smallTapTargets": 1
+    },
+    "checkout": {
+      "sidewaysScroll": false,
+      "pageHeight": 2957,
+      "smallTapTargets": 9
+    }
+  },
+  "1024": {
+    "home": {
+      "sidewaysScroll": false,
+      "pageHeight": 3578,
+      "smallTapTargets": 1
+    },
+    "shop": {
+      "sidewaysScroll": false,
+      "pageHeight": 2248,
+      "smallTapTargets": 4
+    },
+    "category": {
+      "sidewaysScroll": false,
+      "pageHeight": 1446,
+      "smallTapTargets": 4
+    },
+    "product": {
+      "sidewaysScroll": false,
+      "pageHeight": 1684,
+      "smallTapTargets": 1
+    },
+    "cart": {
+      "sidewaysScroll": false,
+      "pageHeight": 1255,
+      "smallTapTargets": 1
+    },
+    "checkout": {
+      "sidewaysScroll": false,
+      "pageHeight": 1707,
+      "smallTapTargets": 7
+    }
+  },
+  "1440": {
+    "home": {
+      "sidewaysScroll": false,
+      "pageHeight": 3974,
+      "smallTapTargets": 1
+    },
+    "shop": {
+      "sidewaysScroll": false,
+      "pageHeight": 2515,
+      "smallTapTargets": 4
+    },
+    "category": {
+      "sidewaysScroll": false,
+      "pageHeight": 1580,
+      "smallTapTargets": 4
+    },
+    "product": {
+      "sidewaysScroll": false,
+      "pageHeight": 1617,
+      "smallTapTargets": 1
+    },
+    "cart": {
+      "sidewaysScroll": false,
+      "pageHeight": 1106,
+      "smallTapTargets": 1
+    },
+    "checkout": {
+      "sidewaysScroll": false,
+      "pageHeight": 1687,
+      "smallTapTargets": 9
+    }
+  }
+}

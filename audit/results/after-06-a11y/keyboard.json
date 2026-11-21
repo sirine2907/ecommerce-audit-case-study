@@ -1,0 +1,42 @@
+{
+  "focusVisible": true,
+  "steps": [
+    {
+      "element": "Aller au contenu",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "rgba(0, 0, 0, 0.6) 0px 0px 2px 2px"
+    },
+    {
+      "element": "72 000 000",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "none"
+    },
+    {
+      "element": "Fakhar",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "none"
+    },
+    {
+      "element": "Accueil",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "none"
+    },
+    {
+      "element": "Boutique",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "none"
+    },
+    {
+      "element": "Promotions",
+      "outline": "2px solid rgb(156, 79, 53)",
+      "boxShadow": "none"
+    }
+  ],
+  "quantity": {
+    "plusReachableWithTab": true,
+    "valueBefore": "1",
+    "valueAfterEnter": "2",
+    "works": true,
+    "javascriptLinks": 0
+  }
+}

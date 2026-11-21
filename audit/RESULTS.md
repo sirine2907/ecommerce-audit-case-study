@@ -165,3 +165,72 @@ What this shows:
 - The product page loses points for its quantity − and + buttons, which the theme builds as `javascript:void(0)` links. They are also a problem for keyboard users, so they are part of fix 06.
 - The crawler still finds titles shared by 2 to 4 URLs. These are the `?products-per-page=12/24/all` versions of the shop and category pages, and all of them now point their canonical URL to the real page, which is how search engines are told they are one page.
 - While doing this fix it turned out that the canonical URL was missing because the unused product filter plugin removed WordPress's own tag on every page. Removing that plugin in fix 03 had already brought it back on single pages.
+
+## 06: Accessibility (A1 to A6)
+
+The shop can now be used with a keyboard, and its text can be read. Files: [after/fixes/06-accessibility.php](../after/fixes/06-accessibility.php), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php).
+
+- **A1, focus outline.** The Customizer's extra CSS began with `*:focus { outline: none !important; }`. It is gone, and the focused link, button or field now gets a 2 px terracotta outline. It shows only when the keyboard is used, not on mouse clicks.
+- **A2, contrast.** The pale pink `#e9b8a0` (1.8:1 on white) was used for links, prices and the logo. It stays on borders and backgrounds. Text in the brand colour now uses a darker terracotta, `#9c4f35` (5.9:1). The body text went from light grey `#a3a3a3` in a thin weight to `#595959` (7:1) in the normal weight. The theme's own pale greys and greens (product categories, prices, "in stock", crossed-out prices, tabs) were darkened as well. Buttons were the theme's default teal and are now terracotta too, so the shop has one accent colour.
+- **A3, A4.** Already fixed by earlier steps: the quick-view buttons left with their plugin in fix 03, and the unlabelled company field was removed in fix 04.
+- **A5, tap targets.** Links in the top bar, breadcrumbs, product cards and footer got padding to reach 24 px. Radio buttons and checkboxes went from 13 px to 20 px.
+- **A6, sidebar.** WordPress's default "Recent Posts", "Recent Comments" and "Archives" widgets, in English, became a product search and the list of product categories, in French.
+
+Found while doing this fix:
+
+- The quantity − and + were links to `javascript:void(0)`, added by the theme's script. They are now real buttons with a name ("Enlever un", "Ajouter un"). The theme's script still makes them work. This is also why the product page's SEO score goes from 92 to 100.
+- The cookie banner's button was teal with white text (2.9:1). It is terracotta now.
+- On the home page, the three "Livraison rapide / Paiement à la livraison / Fait main" headings were level 3 right after the level 1 title. They are level 2.
+- The shop's previous/next page arrows had no name for screen readers, and WooCommerce's coupon link announced different words from the ones on screen.
+- Links inside a sentence are underlined, so they don't rely on colour alone.
+
+axe-core (`scripts/axe.mjs`), elements that fail, phone:
+
+| Page | Before | After fix 05 | After fix 06 |
+| --- | ---: | ---: | ---: |
+| Home | 70 | 45 | 0 |
+| Shop | 71 | 59 | 0 |
+| Category | 38 | 33 | 0 |
+| Product | 31 | 28 | 0 |
+| Cart | 18 | 18 | 0 |
+| Checkout | 34 | 22 | 0 |
+
+Desktop is also 0 on every page.
+
+Keyboard test, now a script (`scripts/keyboard.mjs`) instead of the manual check in the audit:
+
+| | Before | After |
+| --- | --- | --- |
+| Focus visible on the first 6 Tab stops | 0 of 6 | 6 of 6 |
+| Quantity + reachable with Tab and works with Enter | link to `javascript:void(0)` | yes, 1 → 2 |
+| `javascript:` links on the product page | the − and + of each quantity field | 0 |
+
+Tap targets smaller than 24 px at 360 px wide (`scripts/screenshots.mjs`):
+
+| Page | Before | After |
+| --- | ---: | ---: |
+| Home | 35 | 1 |
+| Shop | 56 | 1 |
+| Category | 33 | 1 |
+| Product | 25 | 2 |
+| Cart | 10 | 2 |
+| Checkout | 15 | 7 |
+
+The ones left are allowed by WCAG 2.5.8: the "skip to content" link, which is hidden until it gets focus; links inside a sentence; and the checkout's radio buttons and checkboxes, whose label is part of what can be tapped.
+
+Lighthouse accessibility score:
+
+| Page | Mobile | Desktop |
+| --- | ---: | ---: |
+| Home | 94 → 100 | 94 → 100 |
+| Shop | 94 → 100 | 94 → 100 |
+| Category | 94 → 100 | 94 → 100 |
+| Product | 94 → 100 | 94 → 100 |
+| Cart | 97 → 100 | 97 → 100 |
+| Checkout | 88 → 99 | 91 → 99 |
+
+What this shows:
+
+- Checkout stays at 99 because WooCommerce's own template puts "Détails de facturation" in a level 3 heading under the level 1 page title. Changing it means overriding the template, which isn't worth it for one point.
+- Lighthouse found the cookie banner and heading problems that the axe script didn't. The axe script runs on pages where the cookie banner had already been closed, and it doesn't check heading order. Using both tools is what caught them.
+- Performance moved by 1 to 9 points (mobile home 59, shop 58, product 56, checkout 50). The new sidebar adds two small stylesheets (12 to 34 KB per page), but most of the change is server time, which varied by 0.4 to 0.8 s between runs. While measuring, it turned out why: WooCommerce schedules a job every minute, WordPress runs it by calling itself, and the local PHP server can only answer one request at a time, so a page now and then waits for that call to finish. Fix 07 deals with this.
