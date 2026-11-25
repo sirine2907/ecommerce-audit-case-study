@@ -38,6 +38,15 @@ async function fillCart() {
 	await browser.close();
 }
 
+// The other pages are measured as a new visitor: without the cart cookies
+// left by fillCart(). Since fix 07, a visitor with a cart skips the page cache,
+// so leftover cookies would measure the wrong thing.
+async function clearCookies() {
+	const browser = await chromium.connectOverCDP( `http://127.0.0.1:${ chrome.port }` );
+	await browser.contexts()[ 0 ].clearCookies();
+	await browser.close();
+}
+
 function median( runs ) {
 	const sorted = [ ...runs ].sort( ( a, b ) => a.categories.performance.score - b.categories.performance.score );
 	return sorted[ Math.floor( sorted.length / 2 ) ];
@@ -85,6 +94,8 @@ for ( const formFactor of [ 'mobile', 'desktop' ] ) {
 		for ( let i = 0; i < RUNS; i++ ) {
 			if ( needsCart ) {
 				await fillCart();
+			} else {
+				await clearCookies();
 			}
 			const options = { port: chrome.port, output: 'html', logLevel: 'error', disableStorageReset: needsCart };
 			const result = await lighthouse( SITE + pages[ name ], options, formFactor === 'desktop' ? desktopConfig : undefined );
