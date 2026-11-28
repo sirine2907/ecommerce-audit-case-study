@@ -1,0 +1,39 @@
+{
+  "ordered": true,
+  "errors": [],
+  "pagesLoaded": 5,
+  "steps": [
+    {
+      "step": "product",
+      "url": "/produit/frise-florale/"
+    },
+    {
+      "step": "cart",
+      "url": "/panier/"
+    },
+    {
+      "step": "checkout",
+      "url": "/commande/"
+    },
+    {
+      "step": "order-received",
+      "url": "/commande/order-received/100/?key=wc_order_Bg8xlnxyzkZil"
+    }
+  ],
+  "fieldsShown": 9,
+  "requiredFields": 7,
+  "accountRequired": false,
+  "countryOptions": 1,
+  "fieldNames": [
+    "billing_first_name",
+    "billing_last_name",
+    "billing_country",
+    "billing_address_1",
+    "billing_city",
+    "billing_postcode",
+    "billing_phone",
+    "billing_email",
+    "order_comments"
+  ],
+  "seconds": 36
+}

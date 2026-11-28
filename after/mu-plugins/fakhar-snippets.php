@@ -1,13 +1,24 @@
 <?php
 /**
  * Plugin Name: Fakhar snippets
- * Description: Small tweaks copied from forums and tutorials over time.
+ * Description: The shop's small changes to WooCommerce and the theme. Each one says which audit finding it answers.
  *
  * This file started as an exact copy of the "before" site's snippets:
  * code pasted from blog posts to fix one problem at a time, without
- * measuring what it costs. Each fix removes or replaces a snippet,
- * with a comment that points to the finding in the audit report.
+ * measuring what it costs (audit X3). Each fix removed or replaced a
+ * snippet, with a comment that points to the finding in the audit report.
+ *
+ * What was removed, and in which fix:
+ * - 01: three snippets that turned off WordPress's image sizes, srcset and lazy loading;
+ * - 03: a second copy of jQuery and jQuery UI loaded from a CDN on every page;
+ * - 04: the extra checkout fields, and the e-mail check that read $_POST
+ *   without sanitising it (it compared two raw form values).
+ * Everything left only uses WordPress and WooCommerce filters, reads no form
+ * data itself, and escapes what it prints.
  */
+
+// Stop here if the file is opened directly instead of loaded by WordPress.
+defined( 'ABSPATH' ) || exit;
 
 // Audit P1: the three image snippets that were here turned off WordPress's
 // 2560 px copy of big uploads, lazy loading and srcset, so every visitor got

@@ -234,3 +234,52 @@ What this shows:
 - Checkout stays at 99 because WooCommerce's own template puts "Détails de facturation" in a level 3 heading under the level 1 page title. Changing it means overriding the template, which isn't worth it for one point.
 - Lighthouse found the cookie banner and heading problems that the axe script didn't. The axe script runs on pages where the cookie banner had already been closed, and it doesn't check heading order. Using both tools is what caught them.
 - Performance moved by 1 to 9 points (mobile home 59, shop 58, product 56, checkout 50). The new sidebar adds two small stylesheets (12 to 34 KB per page), but most of the change is server time, which varied by 0.4 to 0.8 s between runs. While measuring, it turned out why: WooCommerce schedules a job every minute, WordPress runs it by calling itself, and the local PHP server can only answer one request at a time, so a page now and then waits for that call to finish. Fix 07 deals with this.
+
+## 07: Caching and security (P7, X1, X3)
+
+Files: [after/fixes/07-cache-and-security.sh](../after/fixes/07-cache-and-security.sh), [after/fixes/07-cache-and-security.php](../after/fixes/07-cache-and-security.php), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php).
+
+- **P7, page cache.** [Cache Enabler](https://wordpress.org/plugins/cache-enabler/) saves each page as an HTML file the first time it is opened and sends that file to the next visitors without running WordPress again. It doesn't cache the cart, checkout and account pages, or visitors who are logged in or have something in their cart, so the cart count in the header stays right. The cache is cleared when a product, category or plugin changes, when stock changes after an order, and in any case every 12 hours.
+- **P7, scheduled tasks.** WooCommerce has a task that runs every minute. WordPress runs these tasks by calling its own address while a visitor's page is loading, and on a busy server that visitor waits. This is turned off (`DISABLE_WP_CRON`). On a host, a cron job runs the tasks every 5 minutes instead, with `wp cron event run --due-now`.
+- **X1, admin account.** The only administrator was `admin` / `admin`. A new administrator, `gerance-fakhar`, has a random 24-character password, and the old account is deleted, with its pages and products moved to the new one. The password is in `.local/admin-login.txt`, outside the repository.
+- **X3, snippets.** Most of the clean-up happened along the way: the image snippets went in fix 01, the CDN jQuery in fix 03, and the checkout fields with the e-mail check that read `$_POST` without sanitising it in fix 04. The file now says what was removed and where, and it stops if it's opened directly instead of loaded by WordPress.
+
+To check the cache doesn't break the shop, the checkout test (`scripts/checkout.mjs`) placed an order (9 fields, guest, confirmation page), and a script checked that once a product is in the cart, pages skip the cache and the header shows 1 item.
+
+Server response time (the time before the first byte of the page arrives):
+
+| Page | After fix 06 | After fix 07 |
+| --- | ---: | ---: |
+| Home | 2.1 s | 24 ms |
+| Shop | 2.2 s | 16 ms |
+| Category | 2.3 s | 20 ms |
+| Product | 2.1 s | 17 ms |
+| Cart | 2.2 s | 2.1 s (never cached) |
+| Checkout | 2.0 s | 2.2 s (never cached) |
+
+First paint as it happened on the laptop, before Lighthouse's phone simulation:
+
+| Page | After fix 06 | After fix 07 |
+| --- | ---: | ---: |
+| Home | 2.5 s | 0.4 s |
+| Shop | 4.6 s | 0.4 s |
+| Category | 2.7 s | 0.4 s |
+| Product | 2.6 s | 0.4 s |
+
+Lighthouse performance score:
+
+| Page | Mobile | Desktop |
+| --- | ---: | ---: |
+| Home | 59 → 56 | 87 → 93 |
+| Shop | 58 → 59 | 85 → 90 |
+| Category | 60 → 58 | 85 → 93 |
+| Product | 56 → 59 | 83 → 85 |
+| Cart | 53 → 49 | 91 → 92 |
+| Checkout | 50 → 45 | 89 → 88 |
+
+What this shows:
+
+- The server is now about 100 times faster on every page that can be cached, and the page actually appears 2 to 4 seconds sooner. The desktop score shows it.
+- The mobile score doesn't. Lighthouse's mobile score is not measured on a real phone: it estimates how the page would load on a slow 4G phone. In that estimate the page still waits about 5.6 s for 20 to 25 stylesheets and scripts that block the first paint, about 470 KB of it CSS the page doesn't use (theme, WooCommerce and plugin files). That is now the biggest cost on mobile. Fixing it means removing the unused CSS or inlining the critical part, which is a theme-level job and is left out of this audit.
+- Cart and checkout can't be cached, because each visitor's cart is different. Their scores moved by a few points between runs; the server time is the same as before.
+- Two measuring changes: Lighthouse now clears cookies before each page that doesn't need a cart, because cookies left by the cart runs made later pages skip the cache. And the cache was warmed with one visit per page before measuring, as it would be on a shop with visitors.
