@@ -87,6 +87,10 @@ for ( const name of fields.names ) {
 	}
 }
 await page.keyboard.press( 'Escape' ); // Close the date picker if it opened.
+// After the address changes, WooCommerce recalculates the order and covers it
+// with a "processing" layer. Wait for it to go, as a customer would.
+await page.waitForTimeout( 500 );
+await page.waitForFunction( () => ! document.querySelector( '.blockUI.blockOverlay' ), null, { timeout: 30000 } );
 const terms = page.locator( '#terms' );
 if ( await terms.count() ) {
 	await terms.check( { force: true } );
