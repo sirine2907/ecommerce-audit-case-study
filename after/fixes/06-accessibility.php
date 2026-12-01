@@ -64,7 +64,8 @@ wp_update_custom_css_post(
 .woocommerce div.product div.summary p.in-stock { color: #3d7a2c; }
 .quantity .qty, .quantity .minus, .quantity .plus { color: #595959; }
 /* Links inside a sentence are underlined, so they don\'t rely on colour alone. */
-.entry-content p a, .woocommerce-privacy-policy-text a, .woocommerce-info a { text-decoration: underline; }
+.entry-content p a, .woocommerce-privacy-policy-text a, .woocommerce-info a,
+.woocommerce-terms-and-conditions-checkbox-text a { text-decoration: underline; }
 
 /* Bigger tap targets: at least 24 px high (audit A5). */
 .topbar-content a,
@@ -75,6 +76,7 @@ wp_update_custom_css_post(
 .oceanwp-mobile-menu-icon a,
 .wc-block-product-categories-list a,
 .woocommerce-cart-form td.product-name a { display: inline-block; padding: 4px 0; line-height: 1.5; }
+#cookie-notice .cn-close-icon { width: 24px; height: 24px; }
 .site-breadcrumbs .trail-begin a { min-width: 24px; text-align: center; }
 /* The theme prints "line-height: 1" for these after this CSS; [rel] makes this rule win. */
 .woocommerce ul.products li.product li.category a[rel] { line-height: 1.5; }
