@@ -21,6 +21,9 @@ for ( const [ device, viewport ] of [ [ 'mobile', { width: 360, height: 780 } ],
 			await page.waitForLoadState( 'domcontentloaded' );
 		}
 		await page.goto( SITE + url, { waitUntil: 'load', timeout: 120000 } );
+		// Wait for fade-ins (the cookie banner) to finish: half-transparent text
+		// would be measured as low contrast.
+		await page.waitForFunction( () => document.getAnimations().every( ( a ) => a.playState !== 'running' ), null, { timeout: 10000 } ).catch( () => {} );
 		const scan = await new AxeBuilder( { page } ).withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] ).analyze();
 		results[ device ][ name ] = {
 			violations: scan.violations.length,

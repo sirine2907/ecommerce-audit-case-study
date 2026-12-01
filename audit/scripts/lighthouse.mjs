@@ -3,6 +3,7 @@
 // because one Lighthouse run can be off by several points.
 //
 // Usage: node scripts/lighthouse.mjs [pageName ...]
+//   FORMS=desktop measures only the desktop (or FORMS=mobile).
 // Saves results/<LABEL>/lighthouse.json and an HTML report per page.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,10 +18,13 @@ const pages = getPages();
 const only = process.argv.slice( 2 );
 const names = Object.keys( pages ).filter( ( name ) => ! only.length || only.includes( name ) );
 
-const chrome = await chromeLauncher.launch( {
+const forms = ( process.env.FORMS || 'mobile,desktop' ).split( ',' );
+
+const launch = () => chromeLauncher.launch( {
 	chromePath: CHROME || chromium.executablePath(),
 	chromeFlags: [ '--headless=new', ...CHROME_ARGS ],
 } );
+let chrome = await launch();
 
 // Cart and checkout are empty (or redirect) without a product in the cart.
 // We connect to the same Chrome, add a product, and tell Lighthouse to keep the cookies.
@@ -86,19 +90,33 @@ const resultsFile = path.join( RESULTS, 'lighthouse.json' );
 const results = fs.existsSync( resultsFile ) ? JSON.parse( fs.readFileSync( resultsFile, 'utf8' ) ) : {};
 fs.mkdirSync( path.join( RESULTS, 'lighthouse' ), { recursive: true } );
 
-for ( const formFactor of [ 'mobile', 'desktop' ] ) {
+for ( const formFactor of forms ) {
 	results[ formFactor ] = results[ formFactor ] || {};
 	for ( const name of names ) {
 		const needsCart = name === 'cart' || name === 'checkout';
 		const runs = [];
-		for ( let i = 0; i < RUNS; i++ ) {
-			if ( needsCart ) {
-				await fillCart();
-			} else {
-				await clearCookies();
+		for ( let i = 0, tries = 0; i < RUNS; i++ ) {
+			let result;
+			try {
+				if ( needsCart ) {
+					await fillCart();
+				} else {
+					await clearCookies();
+				}
+				const options = { port: chrome.port, output: 'html', logLevel: 'error', disableStorageReset: needsCart };
+				result = await lighthouse( SITE + pages[ name ], options, formFactor === 'desktop' ? desktopConfig : undefined );
+			} catch ( error ) {
+				// The before site sometimes stalls long enough for Chrome to drop the
+				// connection. Start a new Chrome and do this run again (twice at most).
+				if ( ++tries > 2 ) {
+					throw error;
+				}
+				console.log( `${ formFactor } ${ name } run ${ i + 1 } failed (${ error.message }), trying again` );
+				await chrome.kill();
+				chrome = await launch();
+				i--;
+				continue;
 			}
-			const options = { port: chrome.port, output: 'html', logLevel: 'error', disableStorageReset: needsCart };
-			const result = await lighthouse( SITE + pages[ name ], options, formFactor === 'desktop' ? desktopConfig : undefined );
 			runs.push( { lhr: result.lhr, html: result.report } );
 			console.log( `${ formFactor } ${ name } run ${ i + 1 }: ${ Math.round( result.lhr.categories.performance.score * 100 ) }` );
 		}
