@@ -221,6 +221,79 @@ add_filter(
 	20
 );
 
+// Audit P3, P4 (fix 08): before showing anything, the browser waited for about
+// 15 stylesheets (500 KB, most of it for things not on the screen) and 5 scripts.
+//
+// 1. The CSS for the top of the page is printed in the page. It comes from
+//    critical-css/<kind of page>.css, made by audit/scripts/critical-css.mjs.
+// 2. The full stylesheets still load, but without making the page wait:
+//    media="print" doesn't block, and onload switches them to "all".
+// 3. The scripts that were in the <head> move to the end of the page.
+//
+// After a theme or plugin update, run critical-css.mjs again, or new parts of
+// the first screen may show unstyled for a moment.
+function fakhar_critical_css_file() {
+	if ( is_front_page() ) {
+		$name = 'home';
+	} elseif ( is_shop() || is_product_taxonomy() ) {
+		$name = 'shop';
+	} elseif ( is_product() ) {
+		$name = 'product';
+	} elseif ( is_cart() ) {
+		$name = 'cart';
+	} elseif ( is_checkout() ) {
+		$name = 'checkout';
+	} elseif ( is_page() ) {
+		$name = 'page';
+	} else {
+		return '';
+	}
+	$file = __DIR__ . '/critical-css/' . $name . '.css';
+	return is_readable( $file ) ? $file : '';
+}
+
+add_action(
+	'wp_head',
+	function () {
+		$file = fakhar_critical_css_file();
+		if ( $file ) {
+			// The file is ours, written by the script, so it is printed as it is.
+			echo '<style id="fakhar-critical-css">' . str_replace( '</', '<\/', file_get_contents( $file ) ) . "</style>\n";
+		}
+	},
+	1
+);
+
+add_filter(
+	'style_loader_tag',
+	function ( $tag, $handle, $href, $media ) {
+		// Without a critical CSS file for this page, keep the normal (blocking) link.
+		if ( 'all' !== $media || ! fakhar_critical_css_file() ) {
+			return $tag;
+		}
+		$later = preg_replace( '/media=([\'"])all\1/', 'media="print" onload="this.media=\'all\'"', $tag );
+		// Browsers without JavaScript get the normal link.
+		return $later . '<noscript>' . trim( $tag ) . "</noscript>\n";
+	},
+	10,
+	4
+);
+
+remove_action( 'wp_head', 'wp_print_head_scripts', 9 );
+add_action( 'wp_footer', 'wp_print_head_scripts', 5 );
+
+// Found in fix 08 (not in the audit): the arrows to the previous and next
+// product show a small photo on hover. The theme asks for the image size
+// "shop_thumbnail", which WooCommerce no longer has, so WordPress sent the
+// full 2560 px photo (about 500 KB each), and as the first image on the page
+// it was downloaded before the product's own photo. Use the 100 px thumbnail.
+add_filter(
+	'single_product_small_thumbnail_size',
+	function () {
+		return 'woocommerce_gallery_thumbnail';
+	}
+);
+
 // Found in fix 06 (not in the audit): WooCommerce's "Cliquez ici pour saisir
 // votre code" link tells screen readers "Saisissez votre code promo" instead.
 // Someone using voice control says what they see, and the names don't match.
