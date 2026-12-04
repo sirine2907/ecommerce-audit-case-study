@@ -283,3 +283,96 @@ What this shows:
 - The mobile score doesn't. Lighthouse's mobile score is not measured on a real phone: it estimates how the page would load on a slow 4G phone. In that estimate the page still waits about 5.6 s for 20 to 25 stylesheets and scripts that block the first paint, about 470 KB of it CSS the page doesn't use (theme, WooCommerce and plugin files). That is now the biggest cost on mobile. Fixing it means removing the unused CSS or inlining the critical part, which is a theme-level job and is left out of this audit.
 - Cart and checkout can't be cached, because each visitor's cart is different. Their scores moved by a few points between runs; the server time is the same as before.
 - Two measuring changes: Lighthouse now clears cookies before each page that doesn't need a cart, because cookies left by the cart runs made later pages skip the cache. And the cache was warmed with one visit per page before measuring, as it would be on a shop with visitors.
+
+## 08: CSS and scripts that held up the first paint (P3, P4)
+
+Not in the original plan. After fix 07 the server answered in 20 ms, but on a phone the page still showed nothing for 5.6 s: the browser waited for about 15 stylesheets (500 KB, most of it for things that aren't on the screen) and 5 scripts before drawing anything. Files: [after/fixes/08-render-blocking.sh](../after/fixes/08-render-blocking.sh), [after/mu-plugins/fakhar-snippets.php](../after/mu-plugins/fakhar-snippets.php), [audit/scripts/critical-css.mjs](scripts/critical-css.mjs), [after/critical-css/](../after/critical-css/).
+
+Measured as part of the final measurement below, in [results/final-after/](results/final-after/).
+
+- **CSS for the top of the page, in the page.** A script opens each kind of page (home, shop, product, cart, checkout, plain page) on a phone and on a desktop, and keeps the rules from the theme's and plugins' stylesheets that style something near the top. That is 44 to 67 KB per kind of page, printed in the `<head>`.
+- **The full stylesheets load without making the page wait.** They are loaded as `media="print"`, which doesn't block, and switched on when they arrive. Without JavaScript, a `<noscript>` copy loads them normally.
+- **Scripts at the end of the page.** The 5 scripts that were in the `<head>` (jQuery and the ones that need it) now load after the content.
+
+To check that nothing looks different, every page's first screen was screenshotted at 412 and 1350 px twice: normally, and with every stylesheet file blocked so only the CSS in the page applied. The two matched, apart from the cookie banner on the checkout, which shows a moment later. The keyboard and checkout tests still pass.
+
+Found while doing this fix (not in the audit):
+
+- **The product page's top-priority image was the wrong one.** The arrows to the previous and next product show a small photo on hover. The theme asks for an image size, `shop_thumbnail`, that WooCommerce no longer has, so WordPress gave it the full 2560 px photo (538 KB). As the first image on the page it got `fetchpriority="high"`, and the product's own photo didn't. It now gets the 100 px thumbnail, and the product photo is the top-priority image.
+- **Two photos per product card.** On the shop and category pages the theme loaded a second photo per product, shown only when the mouse is over the card ("Image Swap"). On a phone there is no mouse. One photo per card now: the shop page loads 539 KB of images instead of 731 KB.
+- **Extra photos while the page was half styled.** The first version kept only the rules for the first screen. Further down, the page wasn't laid out yet, so the browser started loading lazy photos it would normally skip, and loaded some twice at two sizes (home page: 21 images, 1.4 MB, instead of 7 and 564 KB). The script now keeps the rules for the first 2,500 px below the screen, the distance at which Chrome starts loading lazy images on a slow connection.
+
+Mobile, after fix 07 → after fix 08:
+
+| Page | Performance | First paint | Speed index | LCP |
+| --- | ---: | ---: | ---: | ---: |
+| Home | 56 → 61 | 5.7 → 1.8 s | 5.7 → 2.1 s | 9.3 → 9.0 s |
+| Shop | 59 → 72 | 5.7 → 2.0 s | 5.7 → 2.0 s | 7.5 → 7.6 s |
+| Category | 58 → 70 | 5.6 → 1.8 s | 5.6 → 1.9 s | 7.4 → 8.1 s |
+| Product | 59 → 52 | 5.6 → 2.1 s | 5.6 → 2.7 s | 11.1 → 11.8 s |
+| Cart | 49 → 54 | 5.9 → 1.9 s | 6.5 → 5.4 s | 8.0 → 7.4 s |
+| Checkout | 45 → 78 | 6.8 → 2.0 s | 7.3 → 6.0 s | 6.8 → 2.0 s |
+
+Desktop performance: 85 to 93 → 91 to 97. Files that block the first paint: 20 to 38 → 0 on every page except the checkout, where Lighthouse still lists 22. They are the scripts that now load at the end of the page; I haven't found why it counts them there and not on the other pages, and the checkout's first paint is 2.0 s like the others.
+
+What this shows:
+
+- Pages now show something about 3.5 to 4.5 seconds sooner on a phone. That is the change a customer would notice most.
+- The score didn't rise as much, and fell on the product page, because of **Total Blocking Time**. Lighthouse only counts long tasks that happen after the first paint. Before this fix nothing was painted until 5.6 s, so the work done by the theme's scripts and styles happened "before" and wasn't counted. Now the first paint comes earlier and the same work counts. Chrome's own counters, on a 4x slower CPU, show the same amount of work with and without this fix: about 1.6 to 2 s. Lighthouse's estimate of it also moves by several hundred ms between runs on this laptop, where Chrome and the PHP server share the same processor, so the mobile scores move by up to 15 points from one run to the next.
+- **LCP is still 7 to 12 s on a phone.** The main photo waits for bandwidth: in Lighthouse's slow-4G estimate it shares the connection with the full stylesheets (500 KB) and the scripts, and on product pages with the full-size photo WooCommerce loads for its zoom (371 KB). The PHP server used here sends every file uncompressed; a normal host compresses CSS and JavaScript to about a fifth of their size, but that is hosting, not the shop, and it wasn't measured.
+- After a theme or plugin update, `critical-css.mjs` has to be run again. It takes a minute.
+
+Measuring changes made during this fix: the checkout test waits for WooCommerce's "processing" layer to go before ticking the terms box; the axe script waits for fade-in animations to finish (it measured the cookie banner half transparent and reported low contrast); Lighthouse starts a new Chrome and repeats a run if Chrome drops the connection, and `FORMS=desktop` measures only one form factor.
+
+The final measurement also found two things fix 06 had missed, now added to [06-accessibility.php](../after/fixes/06-accessibility.php): the "conditions générales" link in the checkout's terms sentence wasn't underlined, and the cookie banner's close button was 20 px.
+
+## Final measurement: before and after, same day
+
+Both shops measured again on 3 and 4 December 2026 with the final version of every script, one after the other on the same laptop. Results in [results/final-before/](results/final-before/) and [results/final-after/](results/final-after/).
+
+The before numbers are close to the audit's, with one exception: the home page's LCP came out at 84.6 s instead of 52.2 s. For a page of 18.8 MB, Lighthouse's slow-4G estimate is very sensitive to the order of the downloads; both numbers mean "never, in practice".
+
+Mobile:
+
+| Page | Performance | First paint | LCP | Weight | Requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 46 → 61 | 9.2 → 1.8 s | 84.6 → 9.0 s | 18.8 → 2.0 MB | 188 → 66 |
+| Shop | 55 → 72 | 8.4 → 2.0 s | 12.0 → 7.6 s | 3.7 → 1.9 MB | 158 → 59 |
+| Category | 52 → 70 | 8.3 → 1.8 s | 11.4 → 8.1 s | 3.6 → 1.8 MB | 155 → 58 |
+| Product | 50 → 52 | 8.7 → 2.1 s | 50.1 → 11.8 s | 16.1 → 2.2 MB | 160 → 67 |
+| Cart | 42 → 54 | 9.0 → 1.9 s | 10.8 → 7.4 s | 4.4 → 2.4 MB | 159 → 64 |
+| Checkout | 32 → 78 | 9.4 → 2.0 s | 9.4 → 2.0 s | 4.4 → 2.4 MB | 159 → 65 |
+
+Desktop performance: 59 to 77 → 91 to 97.
+
+| Every page | Before | After |
+| --- | ---: | ---: |
+| Server response, pages that can be cached | 1.6 to 2.0 s | 15 to 22 ms |
+| Files that block the first paint | 53 to 120 | 0 (checkout: see fix 08) |
+| Third-party requests | 17 to 26 | 0 |
+| Unused JavaScript | 0.9 to 1.2 MB | 75 to 127 KB |
+| Unused CSS (not blocking any more) | 615 to 675 KB | 493 to 510 KB |
+| Lighthouse accessibility | 88 to 97 | 99 to 100 |
+| Lighthouse best practices | 73 to 77 | 100 |
+| Lighthouse SEO (home, shop, category, product) | 50 to 58 | 100 |
+| Elements failing axe, phone | 18 to 72 | 0 |
+| Tap targets under 24 px at 360 px | 13 to 58 | 1 to 7 (allowed by WCAG 2.5.8) |
+| Focus visible on the first 6 Tab stops | 0 of 6 | 6 of 6 |
+| `javascript:` links on the product page | 4 | 0 |
+
+Checkout (`scripts/checkout.mjs`): 27 fields and 23 required, with an account → 9 fields and 7 required, as a guest; 251 countries → 1; 74 s → 29 s for the script to place an order.
+
+Crawl (`scripts/crawl.mjs`): pages telling search engines to stay away 54 → 1 (the cart), without a description 54 → 1, without a canonical URL 54 → 0, with Open Graph tags 0 → 50, images without alt text 38 → 0, broken links 2 → 0, sitemap 404 → 200.
+
+Against the targets set in the audit:
+
+| Target | Before | After | |
+| --- | ---: | ---: | --- |
+| Mobile performance 90+ | 32 to 55 | 52 to 78 | missed |
+| Mobile LCP under 2.5 s | 9.4 to 84.6 s | 2.0 to 11.8 s | missed, except the checkout |
+| Home page under 1.5 MB | 18.8 MB | 2.0 MB | close |
+| Checkout about 10 fields, guest | 27, account | 9, guest | met |
+| Accessibility 95+ and no axe violations | 88 to 97, 18 to 72 | 99 to 100, 0 | met |
+| SEO 90+ | 50 to 58 | 100 (cart and checkout 58 to 61, on purpose) | met |
+
+The two missed targets are both about bandwidth on a simulated slow phone: about 500 KB of theme and WooCommerce CSS that no page uses still has to download, and this local server doesn't compress it. The next steps would be removing the unused CSS from the theme's files (a theme-level job that has to be redone after each theme update), and measuring on real hosting with compression.
