@@ -120,6 +120,37 @@ h1 {
 .colophon dt { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
 .colophon dd { margin: 0; }
 
+/* Headline results on the cover: before -> after */
+.headline {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 3rem;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.75rem;
+}
+.headline li {
+	margin: 0;
+	padding-top: 0.55rem;
+	border-top: 2px solid var(--accent);
+	font-size: 0.92rem;
+	line-height: 1.35;
+	color: var(--ink-soft);
+}
+.headline b {
+	display: block;
+	font-size: 2.3rem;
+	line-height: 1.05;
+	font-weight: 500;
+	color: var(--ink);
+	letter-spacing: -0.01em;
+	font-variant-numeric: lining-nums tabular-nums;
+	margin-bottom: 0.35rem;
+	white-space: nowrap;
+}
+.headline b s { text-decoration: none; color: var(--ink-soft); font-weight: 400; }
+.headline b s::after { content: ' →'; color: var(--accent); }
+
 /* Note before reading */
 .note {
 	border: 1px solid var(--ink);
@@ -298,6 +329,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
 	}
 	.mfig b { font-size: 1.7rem; margin: 0; white-space: nowrap; }
 	.colophon { grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.75rem 2rem; }
+	.headline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.75rem; }
+	.headline b { font-size: 1.9rem; }
 }
 @media (max-width: 34rem) {
 	body { padding: 0; font-size: 1.0625rem; }
